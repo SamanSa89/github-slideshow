@@ -31,6 +31,12 @@ if PIP:
     CHY_X = 375; TXT_W = 570 if TIKTOK else 665; TXT_CX = CHY_X + TXT_W / 2
     VP_Y, VP_H = 98, 1182                       # board viewport
     PIP_C, PIP_R = (190, 1440), 150             # anchor circle (center, radius)
+    if os.environ.get('PIP_POS') == 'top':      # anchor small in the top-right corner, board gets the full height
+        VP_Y, VP_H = 98, 1250
+        PIP_C, PIP_R = (930, 250), 128
+        CAP_Y, CHY_Y = 1372, 1452
+        CHY_X = 40; TXT_W = 820 if TIKTOK else W - 120; TXT_CX = 460 if TIKTOK else W / 2
+PIPVID = os.environ.get('PIPVID')               # pre-cropped square anchor clip (anchor_retime.py) instead of a full HeyGen frame
 NF = int(TL["total"] * FPS)
 
 # ------------------------------------------------------------------ anchor setup (original image coordinates)
@@ -260,7 +266,7 @@ if PIP:
         disc = np.zeros((2 * R, 2 * R, 3), np.float32); disc[:] = (20, 55, 150)
         g_ = np.linspace(0, 1, 2 * R)[:, None, None]; disc = disc * (1.25 - 0.5 * g_)
         if hg is not None:
-            crop = hg[960:1720, 160:920]
+            crop = hg if PIPVID else hg[960:1720, 160:920]
             crop = cv2.resize(crop, (2 * R, 2 * R), interpolation=cv2.INTER_AREA).astype(np.float32)
             al = crop[..., 3:4] / 255.0
             disc = disc * (1 - al) + crop[..., :3] * al
@@ -282,13 +288,17 @@ if STILL is None:
                            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", OUT], stdin=subprocess.PIPE)
 lastbg = None; msm = 0.0
 hg_proc = None
+HGW, HGH = (1080, 1920)
+if PIPVID:
+    HEYGEN = PIPVID
+    HGW, HGH = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", PIPVID], capture_output=True, text=True).stdout.strip().split(","))
 if HEYGEN:
-    hg_proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", HEYGEN, "-vf", f"fps={FPS},scale=1080:1920", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-    if STILL: hg_proc.stdout.read(1080 * 1920 * 3 * STILL)
+    hg_proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", HEYGEN, "-vf", f"fps={FPS},scale={HGW}:{HGH}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    if STILL: hg_proc.stdout.read(HGW * HGH * 3 * STILL)
 def heygen_layer():
-    raw = hg_proc.stdout.read(1080 * 1920 * 3) if hg_proc else b""
-    if len(raw) < 1080 * 1920 * 3: return None
-    f = np.frombuffer(raw, np.uint8).reshape(1920, 1080, 3).astype(np.float32)
+    raw = hg_proc.stdout.read(HGW * HGH * 3) if hg_proc else b""
+    if len(raw) < HGW * HGH * 3: return None
+    f = np.frombuffer(raw, np.uint8).reshape(HGH, HGW, 3).astype(np.float32)
     r, g, b = f[..., 0], f[..., 1], f[..., 2]
     key = np.clip((g - np.maximum(r, b) - 25) / 45.0, 0, 1)           # 1 = green screen
     alpha = 1 - key

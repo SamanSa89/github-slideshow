@@ -1,0 +1,28 @@
+{
+ "scenes": [
+  ["hook", "Over fifty percent in one night. The Trump family's crypto token, *WLFI,* just hit a record low. Here's the sequence, in order."],
+  ["history", "October 2024: the token sale opens, promoted by Donald Trump. First price: one and a half cents. September 2025: trading starts, and it spikes above *thirty* cents."],
+  ["loan", "April 2026: World Liberty borrows seventy-five million dollars on Dolomite, against five billion of its own tokens. Dolomite was co-founded by World Liberty's own *CTO.*"],
+  ["night", "This week the token slides toward the liquidation line. A reserve wallet sells about twelve thousand ETH at a nineteen million dollar *loss,* to shore up the loan. The market panics, liquidations kick in, and WLFI falls over fifty percent in a day. A *death spiral.*"],
+  ["usd1", "Their own stablecoin, USD1, briefly slips to ninety-four *cents,* then recovers. World Liberty says its reserves were not touched."],
+  ["sun", "And Justin Sun, once a top backer, now calls it investor *fraud.* His tokens have been frozen since 2025. He's suing, and wants exchanges to delist. World Liberty countersued for defamation, and Sun posted no transaction-level evidence."],
+  ["verdict", "So: a token pushed by a sitting President's family. A loan on a protocol tied to its own CTO. A backer crying fraud. Bad luck, bad design, or something worse? Nothing is *proven.* You decide."],
+  ["cta", "Don't trust me. *Verify me.* Sources are in the description."]
+ ],
+ "booms": [["night", "loss"], ["cta", "Verify"]],
+ "riser": "verdict",
+ "events": {"spiral": ["night", "death"], "cents": ["usd1", "ninety"], "fraud": ["sun", "fraud"]},
+ "chyrons": [
+  ["hook", "CRYPTO · NOV 28, 2026", "TRUMP-LINKED WLFI HITS RECORD LOW", null],
+  ["history", "OCT 2024 → SEPT 2025", "SALE AT $0.015 · PEAK ABOVE $0.30", null],
+  ["loan", "APRIL 2026 · DOLOMITE", "$75M BORROWED AGAINST 5B OWN TOKENS", null],
+  ["loan", "THE BLOCK", "DOLOMITE CO-FOUNDED BY WLFI'S CTO", "Dolomite"],
+  ["night", "ON-CHAIN DATA", "RESERVE SELLS ~12,121 ETH AT ~$19M LOSS", "reserve"],
+  ["night", "24 HOURS", "WLFI −53% · BINANCE LIQUIDATIONS", "market"],
+  ["usd1", "STABLECOIN", "USD1 BRIEFLY AT $0.94, THEN RECOVERS", null],
+  ["sun", "ALLEGATION · UNPROVEN", "JUSTIN SUN: “INVESTOR FRAUD”", null],
+  ["sun", "IN COURT", "SUN LAWSUIT · WLF DEFAMATION COUNTERSUIT", "suing"],
+  ["verdict", "YOU DECIDE", "LUCK, DESIGN OR WORSE? NOTHING PROVEN", null],
+  ["cta", "VERIFY ME", "SOURCES IN THE DESCRIPTION", null]
+ ]
+}

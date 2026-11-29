@@ -164,6 +164,86 @@ text('Sources ↓ in the description', 480, 460, 58, INK, wt('Sources'), 1.0, 'm
 text('THE DECODER', 480, 600, 64, BLUE, wt('Decoder', 0, -0.2), 0.8, 'middle');
 icon('1F50E', 150, 445, 90, wt('Sources', 0, -0.2)); icon('270D', 800, 600, 90, wt('Decoder', 0, 0.1));
 
+} else if (EP === 'wlfi_en') {
+// portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture sits there)
+const ORG = '#e0a100';
+const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
+  const n = rc.rectangle(cx - w / 2, cy - 48, w, 96, o({ stroke: col, strokeWidth: 7 })); st.appendChild(n); draw(n, t0, 0.35, col); st.appendChild(CUR.g.lastChild);
+  text(txt, cx, cy + 22, fs, col, t0 + 0.2, 0.45, 'middle', rot); };
+const dashed = (x1, y1, x2, y2, t0, col = INK, w = 4) => { const n = Math.floor(Math.hypot(x2 - x1, y2 - y1) / 34); for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; draw(rc.line(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * b, y1 + (y2 - y1) * b, o({ stroke: col, strokeWidth: w })), t0 + i * 0.02, 0.07, col); } };
+
+CUR = SC.hook;
+text('ONE NIGHT', 60, 105, 76, RED, wt('night', 0, -0.4));
+draw(rc.linearPath([[90, 250], [90, 680], [890, 680]], o({ strokeWidth: 4 })), wt('Over', 0, -0.3), 0.4);
+draw(rc.linearPath([[100, 430], [260, 380], [420, 440], [560, 400], [640, 420], [720, 650]], o({ stroke: RED, strokeWidth: 7 })), wt('fifty', 0, -0.3), 1.3, RED);
+text('−50%', 150, 620, 120, RED, wt('percent', 0, 0), 0.6);
+icon('1FA99', 170, 830, 150, wt('WLFI', 0, -0.3));
+text('$WLFI', 280, 820, 76, INK, wt('WLFI', 0, -0.1)); text('the Trump family’s token', 280, 880, 46, '#555', wt('Trump', 0, -0.1));
+stamp('RECORD LOW', 480, 1000, 460, RED, wt('record', 0, -0.1), -4, 62);
+CUR = SC.history;
+text('THE SEQUENCE', 60, 105, 70, INK, wt('October', 0, -0.4));
+draw(rc.line(80, 640, 890, 640, o({ strokeWidth: 5 })), wt('October', 0, -0.1), 0.6);
+draw(rc.rectangle(165, 610, 70, 30, o({ fill: GREEN, fillStyle: 'hachure', hachureGap: 6, stroke: GREEN })), wt('one', 0, -0.2), 0.3, GREEN);
+text('$0.015', 200, 585, 54, GREEN, wt('half', 0, -0.3), 0.5, 'middle');
+text('Oct 2024', 200, 710, 54, INK, wt('October', 0, 0.1), 0.5, 'middle'); text('sale opens', 200, 760, 42, '#555', wt('sale', 0, 0), 0.4, 'middle');
+icon('1F4E2', 120, 360, 110, wt('promoted', 0, -0.2), -10); text('promoted by', 190, 350, 46, BLUE, wt('promoted', 0, 0)); text('Donald Trump', 190, 405, 58, BLUE, wt('Donald', 0, 0));
+arrow(260, 600, 640, 440, wt('spikes', 0, -0.4), GREEN);
+draw(rc.rectangle(665, 360, 70, 280, o({ fill: GREEN, fillStyle: 'hachure', hachureGap: 6, stroke: GREEN })), wt('spikes', 0, -0.1), 0.5, GREEN);
+text('> $0.30', 700, 335, 60, GREEN, wt('thirty', 0, -0.2), 0.5, 'middle');
+text('Sept 2025', 700, 710, 54, INK, wt('September', 0, 0), 0.5, 'middle'); text('trading starts', 700, 760, 42, '#555', wt('trading', 0, 0), 0.5, 'middle');
+text('×20', 480, 930, 120, GREEN, wt('thirty', 0, 0.4), 0.6, 'middle'); icon('1F4C8', 640, 900, 100, wt('thirty', 0, 0.7));
+CUR = SC.loan;
+text('APRIL 2026', 60, 105, 70, INK, wt('April', 0, -0.3));
+icon('1FA99', 170, 330, 170, wt('billion', 0, -0.5)); text('5 billion', 170, 480, 54, INK, wt('billion', 0, -0.2), 0.4, 'middle'); text('own WLFI', 170, 530, 44, '#555', wt('own', 0, 0), 0.4, 'middle');
+draw(rc.rectangle(570, 260, 320, 150, o({ stroke: BLUE, strokeWidth: 5 })), wt('Dolomite', 0, -0.3), 0.5, BLUE);
+text('DOLOMITE', 730, 355, 58, BLUE, wt('Dolomite', 0, 0), 0.5, 'middle');
+arrow(560, 390, 290, 390, wt('seventy', 0, -0.2), GREEN); text('$75M', 425, 460, 70, GREEN, wt('seventy', 0, 0), 0.5, 'middle'); icon('1F4B5', 425, 530, 80, wt('million', 0, 0));
+arrow(290, 290, 560, 290, wt('against', 0, -0.1), INK); text('collateral', 425, 270, 38, '#555', wt('against', 0, 0.2), 0.4, 'middle');
+draw(rc.line(80, 640, 880, 640, o({ strokeWidth: 2 })), wt('co-founded', 0, -0.8), 0.3);
+highlight(60, 690, 840, 200, wt('co-founded', 0, -0.4));
+text('Dolomite co-founded by', 80, 770, 62, INK, wt('co-founded', 0, -0.2)); text('World Liberty’s own CTO', 80, 860, 62, RED, wt('own', 1, -0.1));
+icon('1F517', 840, 980, 90, wt('CTO', 0, 0));
+CUR = SC.night;
+text('THIS WEEK', 60, 105, 70, INK, wt('week', 0, -0.4));
+draw(rc.linearPath([[90, 280], [260, 300], [420, 330], [560, 360], [660, 385]], o({ stroke: RED, strokeWidth: 6 })), wt('slides', 0, -0.2), 0.9, RED);
+dashed(80, 410, 890, 410, wt('liquidation', 0, -0.2), RED, 5); text('liquidation line ≈ $0.021', 470, 460, 38, RED, wt('liquidation', 0, 0.3));
+icon('1F48E', 120, 560, 90, wt('twelve', 0, -0.3)); text('~12,121 ETH sold', 190, 575, 56, INK, wt('twelve', 0, -0.1));
+text('−$19M loss', 190, 645, 62, RED, wt('loss', 0, -0.2)); text('→ loan topped up', 520, 645, 44, BLUE, wt('shore', 0, -0.1));
+text('panic → liquidations →', 80, 760, 48, INK, wt('panics', 0, -0.2)); text('more selling', 80, 815, 48, INK, wt('liquidations', 0, 0.2));
+const sp = []; for (let a = 0; a < 6 * Math.PI; a += 0.15) { const r = 8 + a * 9; sp.push([740 + r * Math.cos(a), 850 + r * Math.sin(a)]); }
+draw(rc.curve(sp.reverse(), o({ stroke: RED, strokeWidth: 5 })), TL.events.spiral - 1.2, 1.4, RED);
+text('−53% in 24h', 80, 920, 60, RED, wt('falls', 0, -0.2)); text('DEATH SPIRAL', 80, 1020, 78, RED, TL.events.spiral - 0.1, 0.7);
+CUR = SC.usd1;
+text('USD1 · their own stablecoin', 60, 105, 56, INK, wt('USD1', 0, -0.3));
+draw(rc.circle(260, 420, 300, o({ stroke: GREEN, strokeWidth: 6, fill: '#e7f5ea', fillStyle: 'solid' })), wt('stablecoin', 0, -0.2), 0.6, GREEN);
+text('USD1', 260, 410, 78, GREEN, wt('stablecoin', 0, 0.2), 0.5, 'middle'); text('= $1.00', 260, 475, 46, GREEN, wt('stablecoin', 0, 0.5), 0.4, 'middle');
+draw(rc.linearPath([[470, 340], [600, 340], [680, 560], [760, 350], [890, 340]], o({ stroke: RED, strokeWidth: 6 })), TL.events.cents - 0.6, 1.4, RED);
+text('$0.94', 680, 630, 76, RED, TL.events.cents, 0.5, 'middle'); text('recovers', 800, 310, 40, GREEN, wt('recovers', 0, -0.1), 0.4, 'middle');
+highlight(60, 760, 840, 170, wt('reserves', 0, -0.6));
+text('World Liberty:', 80, 830, 52, INK, wt('World', 0, -0.2)); text('“reserves were not touched”', 80, 905, 58, BLUE, wt('reserves', 0, -0.2)); icon('1F3E6', 860, 1010, 90, wt('touched', 0, 0));
+CUR = SC.sun;
+text('Justin Sun', 60, 110, 76, INK, wt('Justin', 0, -0.3)); text('once a top backer', 60, 180, 44, GREEN, wt('backer', 0, -0.3));
+highlight(55, 230, 620, 95, wt('fraud', 0, -0.4)); text('“investor fraud”', 70, 302, 72, RED, wt('fraud', 0, -0.2));
+stamp('ALLEGATION', 760, 345, 270, ORG, TL.events.fraud + 0.5, -6, 50);
+icon('1F9CA', 110, 470, 90, wt('frozen', 0, -0.2)); text('tokens frozen since 2025', 180, 490, 52, INK, wt('frozen', 0, 0));
+icon('2696', 110, 600, 90, wt('suing', 0, -0.2)); text('Sun sues · wants delisting', 180, 620, 52, INK, wt('suing', 0, 0));
+text('WLF countersues: defamation', 180, 710, 52, BLUE, wt('countersued', 0, -0.2));
+draw(rc.line(80, 790, 880, 790, o({ strokeWidth: 2 })), wt('evidence', 0, -1.2), 0.3);
+text('Sun’s evidence, tx level:', 80, 880, 52, '#555', wt('transaction', 0, -0.4)); text('none posted', 80, 970, 72, INK, wt('evidence', 0, -0.1));
+CUR = SC.verdict;
+text('THE PATTERN', 60, 110, 70, INK, wt('So', 0, -0.2));
+[['1F3DB', 'pushed by a President’s family', 'pushed'], ['1F517', 'loan on a protocol tied to its CTO', 'loan'], ['1F4E2', 'a backer crying fraud', 'backer']].forEach(([c, lab, tok], i) => {
+  icon(c, 110, 280 + i * 105, 80, wt(tok, 0, -0.3)); text(lab, 175, 300 + i * 105, 50, INK, wt(tok, 0, -0.1)); });
+text('bad luck?', 80, 670, 56, INK, wt('luck', 0, -0.3)); text('bad design?', 360, 670, 56, INK, wt('design', 0, -0.3)); text('worse?', 700, 670, 56, RED, wt('worse', 0, -0.3));
+stamp('NOTHING PROVEN', 480, 820, 560, RED, wt('proven', 0, -0.3), -4, 64);
+text('YOU DECIDE', 480, 1010, 96, BLUE, wt('decide', 0, -0.4), 0.7, 'middle');
+CUR = SC.cta;
+highlight(150, 340, 660, 130, wt('Verify', 0, -0.3));
+text('VERIFY ME!', 480, 445, 136, RED, wt('Verify', 0, -0.1), 0.7, 'middle');
+draw(rc.ellipse(480, 400, 780, 230, o({ stroke: RED, strokeWidth: 5 })), wt('Verify', 0, 0.5), 0.6, RED);
+text('Sources ↓ in the description', 480, 680, 60, INK, wt('Sources', 0, -0.1), 1.0, 'middle');
+text('THE DECODER', 480, 840, 70, BLUE, wt('Verify', 0, 0.9), 0.8, 'middle');
+icon('1F50E', 150, 665, 90, wt('Sources', 0, -0.2)); icon('270D', 810, 840, 90, wt('Verify', 0, 1.2));
 } else if (EP === 'bluff_en') {
 const ORG = '#e0a100', FELT = '#2f7d4f';
 const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
