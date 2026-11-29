@@ -3,6 +3,7 @@
 **Video:** `2026-11-29-wlfi-en.mp4` (YouTube Shorts / X) · `2026-11-29-wlfi-en-tiktok.mp4` (TikTok) – ca. 1:47
 **Neu:** ElevenLabs-Library-Stimme `hqsADTrqjrr0sI9LFcYV` · Moderator klein oben rechts, **ohne HeyGen**: aus den drei bezahlten HeyGen-Videos neu zusammengeschnitten, Lippenrhythmus an die neue Stimme angepasst (`render3d/anchor_retime.py`) · große Hochkant-Tafel, Kamera folgt dem Stift
 **Skript:** `render3d/episodes/2026-11-29-wlfi-en.json`
+**Thumbnail 16:9:** `branding/thumbnail-wlfi-en-1280x720.jpg` · **Shorts-Cover:** `branding/shorts-cover-wlfi-en-1080x1920.jpg`
 
 ## Faktencheck der Vorlage (4 Tweets)
 | Behauptung | Status | Im Video |
