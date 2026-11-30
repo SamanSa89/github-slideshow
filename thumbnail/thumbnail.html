@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#05080a;font-family:"DejaVu Sans",Arial,sans-serif}
+.t{position:absolute;left:60px;top:200px;color:#fff;font-weight:900;line-height:.95;letter-spacing:-1px;
+ text-shadow:0 0 30px rgba(255,120,20,.55),4px 4px 0 #000,0 6px 18px rgba(0,0,0,.9)}
+.t .a{font-size:108px;display:block}
+.t .b{font-size:128px;display:block;color:#ff9a1f;text-shadow:0 0 34px rgba(255,90,0,.8),5px 5px 0 #000,0 8px 20px rgba(0,0,0,.9)}
+.sub{position:absolute;left:64px;top:480px;font-size:32px;font-weight:700;color:#ffe9cf;text-shadow:3px 3px 0 #000;
+ background:rgba(0,0,0,.45);padding:10px 22px;border-left:8px solid #ff8a1c;border-radius:4px}
+.live{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:14px;background:#e3000f;color:#fff;
+ font-size:52px;font-weight:900;padding:8px 28px 8px 22px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.6),0 0 0 4px #fff}
+.dot{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
+.tag{position:absolute;left:330px;top:72px;font-size:34px;font-weight:800;color:#fff;background:rgba(0,0,0,.6);padding:10px 20px;border-radius:8px;border:2px solid rgba(255,255,255,.35)}
+</style></head><body>
+<svg width="1280" height="720" style="position:absolute;inset:0">
+<defs>
+ <radialGradient id="sky" cx="72%" cy="85%" r="90%"><stop offset="0" stop-color="#7a2a08"/><stop offset=".25" stop-color="#2a1410"/><stop offset=".6" stop-color="#0b1418"/><stop offset="1" stop-color="#03060a"/></radialGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".95"/><stop offset=".35" stop-color="#ff6a00" stop-opacity=".45"/><stop offset="1" stop-color="#ff4500" stop-opacity="0"/></radialGradient>
+ <linearGradient id="f1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".5" stop-color="#ff8c00"/><stop offset="1" stop-color="#ffd54f" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="f2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb300"/><stop offset=".6" stop-color="#ffe082"/><stop offset="1" stop-color="#fffde7" stop-opacity=".3"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<g fill="#fff" opacity=".7"><circle cx="700" cy="40" r="1.5"/><circle cx="820" cy="90" r="1.2"/><circle cx="1010" cy="30" r="1.8"/><circle cx="1150" cy="70" r="1.3"/><circle cx="930" cy="130" r="1"/><circle cx="1230" cy="150" r="1.4"/><circle cx="620" cy="110" r="1"/></g>
+<!-- far trees -->
+<g fill="#1a2422" opacity=".95">
+ <path d="M560 560 L600 260 L640 560Z M660 560 L710 200 L760 560Z M1180 560 L1220 230 L1260 560Z M1080 560 L1120 300 L1160 560Z M470 560 L505 320 L540 560Z"/>
+</g>
+<!-- near trees (pine silhouettes) -->
+<g fill="#040707">
+ <path d="M1190 720 L1190 0 L1280 0 L1280 720Z"/>
+ <path d="M1150 720 L1235 -20 L1320 720Z" />
+ <path d="M520 720 L575 80 L630 720Z"/>
+ <path d="M1100 600 l40 -120 l-25 0 l35 -100 l-22 0 l30 -90 l30 90 l-22 0 l35 100 l-25 0 l40 120Z"/>
+ <path d="M440 620 l45 -140 l-28 0 l38 -110 l-24 0 l33 -100 l33 100 l-24 0 l38 110 l-28 0 l45 140Z"/>
+</g>
+<!-- ground -->
+<path d="M0 640 Q400 600 860 610 T1280 640 L1280 720 L0 720Z" fill="#0a0806"/>
+<g transform="translate(90,0)"><ellipse cx="880" cy="560" rx="380" ry="300" fill="url(#glow)"/>
+<ellipse cx="880" cy="650" rx="260" ry="40" fill="#ff7a1a" opacity=".35" filter="url(#b8)"/>
+<!-- stones -->
+<g fill="#3a3330" stroke="#1a1513" stroke-width="3">
+ <ellipse cx="720" cy="650" rx="40" ry="24"/><ellipse cx="790" cy="668" rx="44" ry="24"/><ellipse cx="880" cy="675" rx="48" ry="25"/>
+ <ellipse cx="970" cy="668" rx="44" ry="24"/><ellipse cx="1040" cy="650" rx="40" ry="24"/>
+</g>
+<g fill="#ff9a4a" opacity=".45"><ellipse cx="720" cy="640" rx="28" ry="10"/><ellipse cx="790" cy="658" rx="30" ry="10"/><ellipse cx="880" cy="664" rx="34" ry="10"/><ellipse cx="970" cy="658" rx="30" ry="10"/><ellipse cx="1040" cy="640" rx="28" ry="10"/></g>
+<!-- logs -->
+<g stroke="#1c0f08" stroke-width="3">
+ <rect x="740" y="610" width="300" height="34" rx="17" fill="#5a3418" transform="rotate(-14 890 627)"/>
+ <rect x="730" y="610" width="300" height="34" rx="17" fill="#6b3d1c" transform="rotate(16 880 627)"/>
+</g>
+<ellipse cx="880" cy="628" rx="110" ry="18" fill="#ff5a00" filter="url(#blur)"/>
+<!-- flames -->
+<g filter="url(#blur)">
+ <path d="M760 630 C740 520 820 470 800 370 C860 430 840 500 880 520 C880 440 920 380 900 260 C990 360 960 460 1000 500 C1010 450 1040 430 1040 400 C1070 480 1040 580 1000 630Z" fill="url(#f1)"/>
+ <path d="M800 630 C790 560 840 520 830 450 C870 500 870 540 890 560 C895 500 920 460 915 380 C970 460 960 540 985 570 C990 590 980 620 960 630Z" fill="url(#f2)"/>
+ <path d="M850 630 C845 590 870 570 875 530 C895 560 905 590 920 600 C925 615 915 630 905 630Z" fill="#fffde7"/>
+</g>
+<!-- sparks -->
+<g fill="#ffcc66">
+ <circle cx="860" cy="230" r="4"/><circle cx="940" cy="180" r="3"/><circle cx="830" cy="300" r="3.5"/><circle cx="990" cy="260" r="3"/>
+ <circle cx="900" cy="140" r="2.5"/><circle cx="1010" cy="340" r="4"/><circle cx="780" cy="360" r="3"/><circle cx="960" cy="100" r="2"/><circle cx="1060" cy="220" r="2.5"/>
+</g>
+<g fill="#ffcc66" opacity=".5" filter="url(#blur)"><circle cx="860" cy="230" r="9"/><circle cx="1010" cy="340" r="9"/><circle cx="830" cy="300" r="8"/></g>
+</g><!-- vignette -->
+<radialGradient id="vig" cx="55%" cy="55%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<rect width="1280" height="720" fill="url(#vig)"/>
+<linearGradient id="lft" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient>
+<rect width="1280" height="720" fill="url(#lft)"/>
+</svg>
+<div class="live"><div class="dot"></div>LIVE</div>
+<div class="tag">24/7</div>
+<div class="t"><span class="a">LAGERFEUER</span><span class="b">IM WALD</span></div>
+<div class="sub">🔥 Knistern · Entspannen · Einschlafen</div>
+</body></html>
