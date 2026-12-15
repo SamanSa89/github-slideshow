@@ -164,6 +164,84 @@ text('Sources ↓ in the description', 480, 460, 58, INK, wt('Sources'), 1.0, 'm
 text('THE DECODER', 480, 600, 64, BLUE, wt('Decoder', 0, -0.2), 0.8, 'middle');
 icon('1F50E', 150, 445, 90, wt('Sources', 0, -0.2)); icon('270D', 800, 600, 90, wt('Decoder', 0, 0.1));
 
+} else if (EP === 'file_baric_en') {
+// portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
+const ORG = '#e0a100';
+const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
+  const n = rc.rectangle(cx - w / 2, cy - 48, w, 96, o({ stroke: col, strokeWidth: 7 })); st.appendChild(n); draw(n, t0, 0.35, col); st.appendChild(CUR.g.lastChild);
+  text(txt, cx, cy + 22, fs, col, t0 + 0.2, 0.45, 'middle', rot); };
+const dashed = (x1, y1, x2, y2, t0, col = INK, w = 4) => { const n = Math.floor(Math.hypot(x2 - x1, y2 - y1) / 34); for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; draw(rc.line(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * b, y1 + (y2 - y1) * b, o({ stroke: col, strokeWidth: w })), t0 + i * 0.02, 0.07, col); } };
+const tab = (t0) => { draw(rc.path('M 50 40 L 300 40 L 330 85 L 50 85 Z', o({ stroke: ORG, fill: '#f3d27a', fillStyle: 'solid' })), t0, 0.4, ORG); text('FILE #1 · BARIČ', 70, 75, 34, INK, t0 + 0.2, 0.4); };
+const box = (x, y, w, h, lab, col, t0, fs = 40) => { draw(rc.rectangle(x, y, w, h, o({ stroke: col, strokeWidth: 4 })), t0, 0.35, col); text(lab, x + w / 2, y + h / 2 + fs * 0.35, fs, col, t0 + 0.15, 0.4, 'middle'); };
+
+CUR = SC.hook; tab(wt('Three', 0, -0.5));
+icon('1F570', 140, 230, 130, wt('Three', 0, -0.1)); text('3:00 a.m.', 230, 250, 76, INK, wt('morning', 0, -0.3));
+icon('1F4A3', 140, 400, 120, wt('hundred', 0, -0.3)); text('~100 t explosives', 230, 420, 64, RED, wt('tons', 0, -0.2));
+icon('1F692', 140, 580, 120, wt('Firefighters', 0, -0.3)); text('firefighters told:', 230, 570, 50, INK, wt('Firefighters', 0, 0)); text('“no risk”', 230, 640, 72, BLUE, wt('risk', 0, -0.3));
+stamp('1 FIREFIGHTER KILLED', 480, 800, 680, RED, wt('dead', 0, -0.3), -4, 58);
+highlight(240, 930, 480, 85, wt('file', 0, -0.4)); text('the Barič file', 480, 995, 66, INK, wt('file', 0, -0.2), 0.6, 'middle');
+
+CUR = SC.official; tab(wt('official', 0, -0.5));
+text('THE OFFICIAL STORY', 60, 170, 56, '#555', wt('official', 0, -0.2));
+draw(rc.rectangle(90, 260, 330, 230, o({ fill: '#c9b38a', fillStyle: 'hachure', hachureGap: 9 })), wt('building', 0, -0.3), 0.6);
+text('T3', 255, 370, 80, INK, wt('T3', 0, -0.2), 0.4, 'middle'); text('explosives dryer', 255, 440, 38, '#555', wt('dried', 0, -0.3), 0.4, 'middle');
+icon('1F525', 255, 230, 90, wt('fire', 0, -0.2)); icon('1F4A5', 300, 330, 260, TL.events.blast - 0.1);
+text('14+ dead', 500, 330, 78, RED, wt('fourteen', 0, -0.3)); text('1,700+ treated', 500, 420, 62, RED, wt('hundred', 0, -0.3));
+draw(rc.line(80, 580, 880, 580, o({ strokeWidth: 2 })), wt('Two', 0, -0.4), 0.3);
+icon('26A0', 130, 690, 100, wt('detonations', 0, -0.3)); text('Dec 14: still detonating', 200, 700, 58, INK, wt('detonations', 0, -0.1)); text('rescuers kept out', 200, 770, 52, RED, wt('rescuers', 0, -0.2));
+
+CUR = SC.odd; tab(wt('details', 0, -0.6));
+text('DOESN’T ADD UP', 60, 170, 64, RED, wt('details', 0, -0.2));
+[['“this section can’t explode”', 'Staff'], ['“we did not know what was in there”', 'rescue'], ['intel warning before the blast?', 'acting'], ['→ organized-crime prosecutor', 'case']].forEach(([lab, tok], i) => {
+  const y = 300 + i * 170; draw(rc.circle(110, y - 15, 80, o({ stroke: RED, strokeWidth: 4 })), wt(tok, 0, -0.3), 0.3, RED); text(String(i + 1), 110, y + 5, 54, RED, wt(tok, 0, -0.2), 0.2, 'middle');
+  text(lab, 175, y + 5, 50, INK, wt(tok, 0, -0.1)); });
+icon('1F6A8', 860, 600, 90, TL.events.warning - 0.2); icon('2696', 860, 770, 90, wt('organized', 0, -0.2));
+
+CUR = SC.chain; tab(wt('Follow', 0, -0.6));
+text('FOLLOW THE SUPPLY CHAIN', 60, 170, 52, INK, wt('Follow', 0, -0.2));
+icon('1F3ED', 140, 320, 120, wt('Prva', 0, -0.3)); text('Prva Iskra', 140, 420, 44, INK, wt('Prva', 0, 0), 0.4, 'middle'); text('explosives', 140, 460, 34, '#555', wt('explosives', 0, 0), 0.4, 'middle');
+arrow(220, 300, 400, 260, wt('Krušik', 0, -0.3), INK); arrow(220, 340, 400, 400, wt('Sloboda', 0, -0.3), INK);
+box(410, 220, 230, 80, 'Krušik', INK, wt('Krušik', 0, -0.1)); box(410, 360, 230, 80, 'Sloboda', INK, wt('Sloboda', 0, -0.1));
+arrow(650, 330, 790, 330, wt('shells', 0, -0.2), RED); icon('1F1FA-1F1E6', 850, 330, 90, wt('Ukraine', 0, -0.2)); text('shells?', 720, 300, 34, RED, wt('shells', 0, 0), 0.3, 'middle');
+draw(rc.line(80, 540, 880, 540, o({ strokeWidth: 2 })), wt('May', 0, -0.4), 0.3);
+icon('1F1F7-1F1FA', 130, 640, 100, wt('Russian', 0, -0.3)); text('May 2025: Russian SVR', 200, 630, 50, RED, wt('Russian', 0, -0.1)); text('accuses exactly these firms', 200, 690, 46, INK, wt('accused', 0, -0.1));
+text('June 2025: Serbia halts arms exports', 80, 810, 48, BLUE, wt('halted', 0, -0.4));
+icon('1F4A5', 120, 930, 80, wt('Krušik', 1, -0.2)); icon('1F4A5', 200, 930, 80, wt('explosions', 0, -0.3)); text('Krušik: 2 blasts in 2025', 260, 950, 50, RED, wt('explosions', 0, -0.1));
+
+CUR = SC.second; tab(wt('same', 0, -0.6));
+text('SAME MORNING', 60, 170, 64, INK, wt('morning', 0, -0.3));
+icon('1F4CD', 200, 330, 100, wt('same', 0, 0)); text('Barič · 3 a.m.', 200, 430, 46, RED, wt('same', 0, 0.2), 0.4, 'middle');
+icon('1F4CD', 640, 330, 100, TL.events.tervo - 0.2); text('Kragujevac · ~9:45', 640, 430, 46, ORG, TL.events.tervo, 0.4, 'middle');
+dashed(260, 330, 580, 330, TL.events.tervo - 0.4, RED, 5); text('?', 420, 310, 60, RED, TL.events.tervo + 0.2, 0.2, 'middle');
+icon('1F525', 130, 570, 100, wt('Zastava', 0, -0.2)); text('Zastava TERVO', 200, 570, 58, INK, wt('Zastava', 0, 0)); text('armored vehicles (state-owned)', 200, 630, 42, '#555', wt('armored', 0, -0.2));
+text('official: old paint shop · no injuries', 80, 760, 46, BLUE, wt('Officially', 0, -0.1));
+highlight(160, 850, 640, 90, wt('Coincidence', 0, -0.3)); text('coincidence?', 480, 915, 74, INK, wt('Coincidence', 0, -0.2), 0.6, 'middle');
+
+CUR = SC.theories; tab(wt('theories', 0, -0.6));
+text('TWO THEORIES', 60, 170, 64, INK, wt('theories', 0, -0.3));
+draw(rc.line(480, 220, 480, 880, o({ strokeWidth: 3 })), wt('collide', 0, -0.2), 0.4);
+text('THEORY 1', 60, 290, 54, RED, wt('One', 0, -0.2)); icon('1F1F7-1F1FA', 120, 390, 100, wt('Moscow', 0, -0.2)); text('sabotage', 200, 380, 46, INK, wt('sabotage', 0, -0.2)); text('campaign', 200, 430, 46, INK, wt('campaign', 0, -0.2));
+text('EU arson & bombs', 60, 560, 40, INK, wt('Arson', 0, -0.2)); text('≈ ×2', 60, 630, 72, RED, wt('doubled', 0, -0.2));
+icon('1F575', 110, 760, 90, wt('attaché', 0, -0.3)); text('attaché,', 170, 760, 40, INK, wt('attaché', 0, -0.1)); text('alleged GRU', 170, 805, 40, INK, wt('intelligence', 0, -0.2)); text('(unconfirmed)', 170, 850, 34, ORG, wt('ties', 0, 0));
+text('THEORY 2', 520, 290, 54, BLUE, wt('Two', 0, -0.2)); icon('1F3ED', 580, 400, 100, wt('homegrown', 0, -0.2)); text('safety', 660, 390, 46, INK, wt('safety', 0, -0.2)); text('failure', 660, 440, 46, INK, wt('failure', 0, -0.2));
+icon('1F648', 580, 620, 110, wt('covering', 0, -0.2)); text('cover-up?', 660, 640, 52, BLUE, wt('covering', 0, 0));
+stamp('BOTH UNPROVEN', 480, 980, 480, ORG, wt('up.', 0, 0.2), -4, 52);
+
+CUR = SC.verdict; tab(wt('proven', 0, -0.8));
+text('PROVEN', 60, 180, 64, GREEN, wt('proven', 0, -0.3));
+[['a deadly blast', 'deadly'], ['a warning nobody explained', 'warning'], ['a supply chain Moscow targeted', 'supply']].forEach(([lab, tok], i) => { check(70, 270 + i * 85, 44, wt(tok, 0, -0.2)); text(lab, 140, 280 + i * 85, 48, INK, wt(tok, 0, -0.1)); });
+text('NOT PROVEN', 60, 590, 64, RED, wt('Not', 0, -0.2));
+[['sabotage', 'sabotage'], ['who did it', 'who']].forEach(([lab, tok], i) => { cross(70, 640 + i * 85, 40, wt(tok, 0, -0.2)); text(lab, 140, 675 + i * 85, 48, INK, wt(tok, 0, -0.1)); });
+text('Moscow: denies everything', 560, 720, 40, BLUE, wt('denies', 0, -0.2), 0.5, 'middle');
+stamp('FILE OPEN', 480, 960, 420, RED, wt('open', 0, -0.4), -5, 76);
+
+CUR = SC.cta;
+highlight(150, 340, 660, 130, wt('Verify', 0, -0.3));
+text('VERIFY ME!', 480, 445, 136, RED, wt('Verify', 0, -0.1), 0.7, 'middle');
+draw(rc.ellipse(480, 400, 780, 230, o({ stroke: RED, strokeWidth: 5 })), wt('Verify', 0, 0.5), 0.6, RED);
+text('Sources ↓ in the description', 480, 680, 60, INK, wt('Sources', 0, -0.1), 1.0, 'middle');
+text('THE DECODER', 480, 840, 70, BLUE, wt('Verify', 0, 0.9), 0.8, 'middle');
+icon('1F50E', 150, 665, 90, wt('Sources', 0, -0.2)); icon('270D', 810, 840, 90, wt('Verify', 0, 1.2));
 } else if (EP === 'dots_en') {
 // portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
 const ORG = '#e0a100';

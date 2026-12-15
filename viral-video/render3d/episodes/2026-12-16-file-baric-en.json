@@ -1,0 +1,31 @@
+{
+ "scenes": [
+  ["hook", "Three in the morning. A hundred tons of explosives. Firefighters were told there was *no* risk. Minutes later, one of them was dead. This is the Barič file."],
+  ["official", "The official story: a fire in building T3, where explosives are dried. Then a chain of blasts. At least fourteen dead, more than seventeen hundred treated. Two days later, detonations were still keeping rescuers *out.*"],
+  ["odd", "Now the details that don't add up. Staff told firefighters this section could not explode. A rescue chief: we did not know what was in there. Serbia's acting president says intelligence may have received a *warning* before the blast. And the case went to the prosecutor for *organized* crime."],
+  ["chain", "Follow the supply chain. Prva Iskra made explosives for Krušik and Sloboda. In May 2025, Russian intelligence publicly accused exactly those firms of shipping shells to *Ukraine.* Weeks later, Serbia halted arms exports. That same year, Krušik itself had two explosions."],
+  ["second", "And that same morning, a fire at Zastava TERVO, the state maker of armored vehicles. Officially: an old paint shop. No injuries. Coincidence, say officials. Not everyone is *convinced.*"],
+  ["theories", "Online, two theories collide. One: Moscow's sabotage campaign. Arson and bomb plots in Europe roughly doubled this year, and reports point to a Russian attaché in Belgrade with alleged *intelligence* ties. Two: a homegrown safety failure, and someone covering it up."],
+  ["verdict", "What's proven? A deadly blast, a warning nobody has explained, and a supply chain Moscow publicly targeted. Not proven: sabotage, or who did it. Moscow denies everything. This file stays *open.*"],
+  ["cta", "Don't trust me. *Verify me.* Sources are in the description."]
+ ],
+ "booms": [["hook", "dead"], ["official", "blasts"], ["cta", "Verify"]],
+ "riser": "verdict",
+ "events": {"blast": ["official", "blasts"], "warning": ["odd", "warning"], "tervo": ["second", "fire"]},
+ "chyrons": [
+  ["hook", "DECODER FILE #1", "THE BARIČ EXPLOSIONS · SERBIA", null],
+  ["official", "BARIČ · DEC 12, ~3 A.M.", "BLASTS AT PRVA ISKRA: 14+ DEAD, 1,700+ TREATED", null],
+  ["official", "EURONEWS · DEC 14", "ONGOING DETONATIONS HINDER RESCUERS", "Two"],
+  ["odd", "INTERIOR MINISTRY OFFICIAL", "“WE DID NOT HAVE INFORMATION ABOUT WHAT WAS IN THERE”", "rescue"],
+  ["odd", "ACTING PRESIDENT ČUPIĆ", "INTELLIGENCE MAY HAVE HAD A WARNING", "acting"],
+  ["odd", "INVESTIGATION", "ORGANIZED-CRIME PROSECUTORS TAKE OVER", "case"],
+  ["chain", "SUPPLY CHAIN", "PRVA ISKRA → KRUŠIK & SLOBODA", null],
+  ["chain", "RUSSIAN SVR · MAY 2025", "ACCUSED SERBIAN FIRMS OF ARMING UKRAINE", "Russian"],
+  ["second", "KRAGUJEVAC · SAME MORNING", "FIRE AT ZASTAVA TERVO · NO INJURIES", null],
+  ["theories", "THEORY 1 · UNPROVEN", "RUSSIAN SABOTAGE CAMPAIGN", null],
+  ["theories", "UNCONFIRMED · RFE/RL", "RUSSIAN ATTACHÉ WITH ALLEGED GRU TIES", "reports"],
+  ["theories", "THEORY 2 · UNPROVEN", "SAFETY FAILURE & COVER-UP", "Two:"],
+  ["verdict", "FILE STATUS", "OPEN · SABOTAGE NOT PROVEN · MOSCOW DENIES", null],
+  ["cta", "VERIFY ME", "SOURCES IN THE DESCRIPTION", null]
+ ]
+}
