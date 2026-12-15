@@ -164,6 +164,91 @@ text('Sources ↓ in the description', 480, 460, 58, INK, wt('Sources'), 1.0, 'm
 text('THE DECODER', 480, 600, 64, BLUE, wt('Decoder', 0, -0.2), 0.8, 'middle');
 icon('1F50E', 150, 445, 90, wt('Sources', 0, -0.2)); icon('270D', 800, 600, 90, wt('Decoder', 0, 0.1));
 
+} else if (EP === 'dots_en') {
+// portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
+const ORG = '#e0a100';
+const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
+  const n = rc.rectangle(cx - w / 2, cy - 48, w, 96, o({ stroke: col, strokeWidth: 7 })); st.appendChild(n); draw(n, t0, 0.35, col); st.appendChild(CUR.g.lastChild);
+  text(txt, cx, cy + 22, fs, col, t0 + 0.2, 0.45, 'middle', rot); };
+const dashed = (x1, y1, x2, y2, t0, col = INK, w = 4) => { const n = Math.floor(Math.hypot(x2 - x1, y2 - y1) / 34); for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; draw(rc.line(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * b, y1 + (y2 - y1) * b, o({ stroke: col, strokeWidth: w })), t0 + i * 0.02, 0.07, col); } };
+const dot = (x, y, r, code, lab, sub, col, t0) => { draw(rc.circle(x, y, 2 * r, o({ stroke: col, strokeWidth: 6, fill: '#fffdf7', fillStyle: 'solid' })), t0, 0.4, col); icon(code, x, y - 10, r * 1.05, t0 + 0.15); text(lab, x, y + r + 50, 50, col, t0 + 0.2, 0.4, 'middle'); if (sub) text(sub, x, y + r + 95, 38, '#555', t0 + 0.4, 0.4, 'middle'); };
+const DOTS = [[230, 330, '1F3CC', 'G20 · Miami', 'Putin at the table'], [710, 520, '1F4A5', 'Serbia', 'factory blast'], [260, 780, '1F6A2', 'Iran', 'blockade']];
+
+CUR = SC.hook;
+text('ONE WEEKEND', 60, 105, 76, RED, wt('weekend', 0, -0.5));
+dot(230, 330, 95, '1F1F7-1F1FA', 'Putin seated', 'G20 · Miami', BLUE, wt('Putin', 0, -0.2));
+dot(710, 520, 95, '1F4A5', 'Factory blows up', 'Serbia', RED, wt('blows', 0, -0.3));
+dot(260, 780, 95, '1F6A2', 'Iran moves', 'the blockade', ORG, wt('Iran', 0, -0.2));
+dashed(320, 360, 620, 490, wt('Coincidence', 0, -0.4), RED, 5); dashed(620, 570, 350, 750, wt('Coincidence', 0, -0.1), RED, 5); dashed(235, 545, 255, 680, wt('Coincidence', 0, 0.2), RED, 5);
+text('?', 470, 410, 70, RED, wt('Coincidence', 0, 0.3), 0.2, 'middle'); text('?', 500, 690, 70, RED, wt('Coincidence', 0, 0.5), 0.2, 'middle'); text('?', 195, 630, 70, RED, wt('Coincidence', 0, 0.7), 0.2, 'middle');
+highlight(400, 920, 520, 90, wt('connect', 0, -0.3)); text('connect the dots', 660, 985, 64, INK, wt('connect', 0, -0.2), 0.7, 'middle');
+
+CUR = SC.g20;
+text('DOT 1 · MIAMI', 60, 105, 70, BLUE, wt('Dot', 0, -0.3));
+icon('26F3', 120, 230, 110, wt('resort', 0, -0.5)); text('G20 at Trump National Doral', 190, 225, 48, INK, wt('G20', 0, -0.1)); text('the President’s own resort', 190, 280, 44, RED, wt('resort', 0, -0.2));
+draw(rc.rectangle(70, 350, 380, 250, o({ strokeWidth: 5, fill: '#1d2433', fillStyle: 'solid' })), wt('video', 0, -0.4), 0.5);
+icon('1F1F7-1F1FA', 260, 460, 120, wt('video', 0, -0.1)); text('Putin · on screen', 260, 650, 44, INK, wt('video', 0, 0.1), 0.5, 'middle'); text('invited by Trump', 260, 700, 40, RED, wt('invitation', 0, -0.2), 0.5, 'middle');
+icon('1F1FA-1F1E6', 560, 420, 90, wt('Zelenskyy', 0, -0.3)); text('Zelenskyy', 620, 430, 46, INK, wt('Zelenskyy', 0, -0.1)); cross(820, 395, 50, wt('invited', 1, -0.1));
+icon('1F1FF-1F1E6', 560, 560, 90, wt('South', 0, -0.3)); text('South Africa', 620, 570, 46, INK, wt('South', 0, -0.1)); cross(860, 535, 50, wt('shut', 0, 0));
+draw(rc.line(80, 770, 880, 770, o({ strokeWidth: 2 })), wt('claims', 0, -0.5), 0.3);
+text('Putin: “no invasion”', 80, 850, 56, RED, wt('invasion', 0, -0.6)); icon('1F1EA-1F1FA', 130, 960, 90, wt('European', 0, -0.2)); text('Europe pushes back', 200, 980, 58, BLUE, wt('European', 0, 0));
+
+CUR = SC.serbia;
+text('DOT 2 · SERBIA', 60, 105, 70, RED, wt('Dot', 0, -0.3)); text('Sat · 3 a.m. · Barič', 60, 170, 46, '#555', wt('Saturday', 0, -0.2));
+icon('1F3ED', 190, 330, 170, wt('Prva', 0, -0.3)); text('Prva Iskra', 190, 470, 50, INK, wt('Prva', 0, 0.1), 0.5, 'middle'); text('explosives plant', 190, 515, 38, '#555', wt('Belgrade', 0, 0), 0.5, 'middle');
+icon('1F4A5', 230, 300, 230, TL.events.blast - 0.1);
+text('13+ dead', 440, 320, 72, RED, wt('thirteen', 0, -0.2)); text('1,700+ injured', 440, 400, 64, RED, wt('hundred', 0, -0.3));
+draw(rc.line(80, 580, 880, 580, o({ strokeWidth: 2 })), wt('Russia', 0, -0.4), 0.3);
+icon('1F1F7-1F1FA', 120, 660, 80, wt('Russia', 0, -0.2)); text('Moscow accused Serbian firms:', 180, 675, 42, INK, wt('accused', 0, -0.2)); text('“shells routed to Ukraine”', 180, 730, 46, INK, wt('routing', 0, -0.1));
+text('TNT', 120, 880, 64, INK, wt('Wall', 0, -0.2)); arrow(230, 860, 400, 860, wt('Wall', 0, 0.2), RED); text('shells', 420, 880, 64, INK, wt('explosives', 0, 0)); arrow(600, 860, 740, 860, wt('ended', 0, -0.2), RED); icon('1F1FA-1F1E6', 820, 850, 90, wt('ammunition', 0, -0.2));
+text('per Wall Street Journal (Serbian officials)', 80, 980, 38, BLUE, wt('Journal', 0, 0));
+
+CUR = SC.sabotage;
+text('HOURS LATER', 60, 105, 70, INK, wt('Hours', 0, -0.3));
+icon('1F525', 120, 230, 110, TL.events.second - 0.2); text('2nd fire: Kragujevac', 190, 225, 52, RED, TL.events.second); text('armored-vehicle factory', 190, 280, 44, '#555', wt('armored', 0, -0.2));
+highlight(60, 340, 560, 100, wt('Sabotage', 0, -0.3)); text('SABOTAGE?', 80, 420, 90, INK, wt('Sabotage', 0, -0.2), 0.6);
+stamp('NOT RULED OUT', 760, 400, 300, ORG, wt('ruled', 0, -0.1), -6, 44);
+icon('1F6A8', 120, 530, 80, wt('warning', 0, -0.6)); text('intel had a warning?', 180, 550, 52, INK, wt('warning', 0, -0.4));
+draw(rc.line(80, 620, 880, 620, o({ strokeWidth: 2 })), wt('Across', 0, -0.4), 0.3);
+text('Europe · arson & explosive plots', 80, 690, 44, INK, wt('Across', 0, 0));
+[['arson', 7, 14, 'arson'], ['bombs', 4, 11, 'bomb']].forEach(([lab, a, b, tok], i) => { const x = 160 + i * 380;
+  draw(rc.rectangle(x, 960 - a * 12, 70, a * 12, o({ fill: '#9aa3b5', fillStyle: 'hachure', hachureGap: 6 })), wt(tok, 0, -0.1), 0.3);
+  draw(rc.rectangle(x + 100, 960 - b * 12, 70, b * 12, o({ stroke: RED, fill: RED, fillStyle: 'hachure', hachureGap: 6 })), wt('doubled', 0, -0.2 + i * 0.2), 0.4, RED);
+  text(`${lab} ${a}→${b}`, x + 85, 1010, 40, INK, wt('doubled', 0, 0.2 + i * 0.2), 0.4, 'middle'); });
+text('Moscow: denies', 700, 760, 44, BLUE, wt('denies', 0, -0.2), 0.4, 'middle');
+
+CUR = SC.iran;
+text('DOT 3 · THE GULF', 60, 105, 70, ORG, wt('Dot', 0, -0.3));
+icon('1F1EE-1F1F7', 120, 260, 100, wt('Iran', 0, -0.2)); text('“blockade-breaking', 190, 250, 56, RED, TL.events.begun - 0.8); text('has begun”', 190, 315, 56, RED, TL.events.begun - 0.1);
+dashed(60, 420, 900, 420, wt('blockade', 0, -0.2), BLUE, 6); text('US blockade', 640, 470, 44, BLUE, wt('blockade', 0, 0.2));
+icon('2693', 120, 560, 90, wt('threatens', 0, -0.2)); text('threat to US warships', 190, 580, 52, INK, wt('threatens', 0, 0));
+icon('1F6A2', 120, 700, 90, wt('tankers', 0, -0.3)); text('4 tankers “hit mines”', 190, 720, 52, INK, wt('tankers', 0, -0.1)); stamp('IRAN CLAIM', 760, 800, 280, ORG, wt('mines', 0, 0.2), -6, 44);
+icon('1F6E2', 120, 900, 90, wt('oil', 0, -0.2)); text('oil money gone', 190, 905, 54, RED, wt('oil', 0, 0)); text('by end of December?', 190, 965, 46, '#555', wt('end', 0, -0.2));
+
+CUR = SC.fog;
+text('THE FOG', 60, 105, 76, '#555', wt('fog', 0, -0.4));
+icon('1F4F1', 130, 300, 140, wt('viral', 0, -0.3), -8); text('“friend Putin” takedown', 230, 280, 52, INK, wt('quote', 0, -0.2)); text('at the G20', 230, 335, 46, '#555', wt('G20', 0, -0.2));
+stamp('NEVER SAID', 560, 450, 380, RED, wt('Never', 0, -0.1), -5, 62);
+draw(rc.rectangle(80, 600, 380, 240, o({ strokeWidth: 5, fill: '#1d2433', fillStyle: 'solid' })), wt('video', 0, -0.3), 0.4); icon('1F4F9', 270, 720, 110, wt('video', 0, 0));
+text('Nigeria’s president', 500, 680, 48, INK, wt('Nigeria', 0, -0.2)); text('“at the summit”', 500, 740, 48, INK, wt('summit', 0, -0.2));
+stamp('FROM 2023', 560, 920, 340, RED, wt('old', 0, -0.4), -4, 62);
+
+CUR = SC.verdict;
+text('CONNECTED?', 60, 105, 76, INK, wt('connected', 0, -0.4));
+[[200, 330, '1F1F7-1F1FA', 'Putin got a seat', 'seat'], [560, 330, '1F4A5', 'Serbia got a blast', 'blast'], [380, 560, '1F1EE-1F1F7', 'Iran got desperate', 'desperate']].forEach(([x, y, c, lab, tok]) => {
+  draw(rc.circle(x, y, 150, o({ stroke: GREEN, strokeWidth: 5 })), wt(tok, 0, -0.5), 0.3, GREEN); icon(c, x, y, 90, wt(tok, 0, -0.3)); text(lab, x, y + 115, 40, GREEN, wt(tok, 0, -0.1), 0.4, 'middle'); });
+dashed(280, 330, 480, 330, wt('hidden', 0, 0), RED, 5); dashed(255, 465, 325, 505, wt('hidden', 0, 0.2), RED, 5); dashed(505, 465, 435, 505, wt('hidden', 0, 0.4), RED, 5);
+stamp('HIDDEN HAND: NOT PROVEN', 480, 790, 760, RED, wt('proven', 0, -0.3), -3, 58);
+text('coincidence', 230, 920, 54, INK, wt('Coincidence', 0, -0.2), 0.5, 'middle'); text('or', 480, 920, 40, '#555', wt('or', 1, 0), 0.2, 'middle'); text('coordination?', 720, 920, 54, INK, wt('coordination', 0, -0.2), 0.5, 'middle');
+text('YOU DECIDE', 480, 1030, 90, BLUE, wt('decide', 0, -0.4), 0.7, 'middle');
+
+CUR = SC.cta;
+highlight(150, 340, 660, 130, wt('Verify', 0, -0.3));
+text('VERIFY ME!', 480, 445, 136, RED, wt('Verify', 0, -0.1), 0.7, 'middle');
+draw(rc.ellipse(480, 400, 780, 230, o({ stroke: RED, strokeWidth: 5 })), wt('Verify', 0, 0.5), 0.6, RED);
+text('Sources ↓ in the description', 480, 680, 60, INK, wt('Sources', 0, -0.1), 1.0, 'middle');
+text('THE DECODER', 480, 840, 70, BLUE, wt('Verify', 0, 0.9), 0.8, 'middle');
+icon('1F50E', 150, 665, 90, wt('Sources', 0, -0.2)); icon('270D', 810, 840, 90, wt('Verify', 0, 1.2));
 } else if (EP === 'wlfi_en') {
 // portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture sits there)
 const ORG = '#e0a100';

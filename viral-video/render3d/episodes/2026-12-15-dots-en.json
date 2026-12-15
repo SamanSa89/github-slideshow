@@ -1,0 +1,151 @@
+{
+ "scenes": [
+  [
+   "hook",
+   "One weekend. Putin gets a seat at Trump's table. A factory that made explosives for shells reaching Ukraine *blows up.* And Iran says it's breaking the blockade. Coincidence? Let's connect the dots, and check every one."
+  ],
+  [
+   "g20",
+   "Dot one: Miami. The G20 meets at Trump's own *resort.* Putin joins by video, at Trump's invitation. Zelenskyy is not invited. South Africa is shut out. And when Putin claims there was no invasion, European leaders push back hard."
+  ],
+  [
+   "serbia",
+   "Dot two: Serbia, Saturday, three in the morning. The Prva Iskra plant near Belgrade explodes. At least thirteen dead, more than seventeen *hundred* injured. Russia had accused Serbian arms makers of routing shells to Ukraine, and the Wall Street Journal reports explosives from this plant ended up in that ammunition."
+  ],
+  [
+   "sabotage",
+   "Hours later, a *second* fire, at a factory that builds armored vehicles. Sabotage? Serbia has not ruled it out, and says its intelligence may have had a *warning.* Across Europe, arson and bomb plots blamed on Russia roughly doubled this year. Moscow denies all of it."
+  ],
+  [
+   "iran",
+   "Dot three: the Gulf. On Monday, Iran says breaking the US blockade has *begun,* and threatens American warships. Iran claims four tankers hit mines. Analysts say Tehran's oil money could run out by the end of this month."
+  ],
+  [
+   "fog",
+   "And the fog: a viral quote slamming Trump over his friend Putin at the G20? Never said. A video of Nigeria's president at the summit? Three years *old.*"
+  ],
+  [
+   "verdict",
+   "So, connected? Proven: Putin got a seat, Serbia got a blast, Iran got desperate. One hidden hand behind all three? Not *proven.* Coincidence or coordination? You decide. But decide on evidence."
+  ],
+  [
+   "cta",
+   "Don't trust me. *Verify me.* Sources are in the description."
+  ]
+ ],
+ "booms": [
+  [
+   "hook",
+   "blows"
+  ],
+  [
+   "serbia",
+   "explodes"
+  ],
+  [
+   "cta",
+   "Verify"
+  ]
+ ],
+ "riser": "verdict",
+ "events": {
+  "blast": [
+   "serbia",
+   "explodes"
+  ],
+  "second": [
+   "sabotage",
+   "second"
+  ],
+  "begun": [
+   "iran",
+   "begun"
+  ]
+ },
+ "chyrons": [
+  [
+   "hook",
+   "ONE WEEKEND · DEC 12–15",
+   "G20 · SERBIA BLAST · IRAN: CONNECTED?",
+   null
+  ],
+  [
+   "g20",
+   "G20 · TRUMP NATIONAL DORAL",
+   "SUMMIT AT THE PRESIDENT'S OWN RESORT",
+   null
+  ],
+  [
+   "g20",
+   "AT TRUMP'S INVITATION",
+   "PUTIN JOINS BY VIDEO · ZELENSKYY NOT INVITED",
+   "Putin"
+  ],
+  [
+   "g20",
+   "G20 · MIAMI",
+   "EUROPE CHALLENGES PUTIN'S “NO INVASION” CLAIM",
+   "European"
+  ],
+  [
+   "serbia",
+   "BARIČ, SERBIA · DEC 12",
+   "EXPLOSIVES PLANT BLAST: 13+ DEAD, 1,700+ HURT",
+   null
+  ],
+  [
+   "serbia",
+   "WSJ, CITING SERBIAN OFFICIALS",
+   "PLANT'S EXPLOSIVES WENT INTO SHELLS FOR UKRAINE",
+   "Wall"
+  ],
+  [
+   "sabotage",
+   "KRAGUJEVAC · HOURS LATER",
+   "FIRE AT ARMORED-VEHICLE FACTORY",
+   null
+  ],
+  [
+   "sabotage",
+   "UNCONFIRMED",
+   "SABOTAGE NOT RULED OUT · NO EVIDENCE YET",
+   "Sabotage"
+  ],
+  [
+   "sabotage",
+   "IISS REPORT",
+   "ARSON & EXPLOSIVE PLOTS IN EUROPE ~DOUBLED",
+   "Across"
+  ],
+  [
+   "iran",
+   "TEHRAN · DEC 15",
+   "IRAN: “BLOCKADE-BREAKING HAS BEGUN”",
+   null
+  ],
+  [
+   "iran",
+   "IRANIAN CLAIM · UNVERIFIED",
+   "FOUR TANKERS HIT MINES",
+   "claims"
+  ],
+  [
+   "fog",
+   "FACT CHECK",
+   "VIRAL G20 QUOTE: NEVER SAID · VIDEO: FROM 2023",
+   null
+  ],
+  [
+   "verdict",
+   "YOU DECIDE",
+   "EVENTS: REAL · HIDDEN HAND: NOT PROVEN",
+   null
+  ],
+  [
+   "cta",
+   "VERIFY ME",
+   "SOURCES IN THE DESCRIPTION",
+   null
+  ]
+ ]
+}
