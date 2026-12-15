@@ -164,6 +164,157 @@ text('Sources ↓ in the description', 480, 460, 58, INK, wt('Sources'), 1.0, 'm
 text('THE DECODER', 480, 600, 64, BLUE, wt('Decoder', 0, -0.2), 0.8, 'middle');
 icon('1F50E', 150, 445, 90, wt('Sources', 0, -0.2)); icon('270D', 800, 600, 90, wt('Decoder', 0, 0.1));
 
+} else if (EP === 'file_hormuz_en') {
+// portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
+const ORG = '#e0a100';
+const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
+  const n = rc.rectangle(cx - w / 2, cy - 48, w, 96, o({ stroke: col, strokeWidth: 7 })); st.appendChild(n); draw(n, t0, 0.35, col); st.appendChild(CUR.g.lastChild);
+  text(txt, cx, cy + 22, fs, col, t0 + 0.2, 0.45, 'middle', rot); };
+const dashed = (x1, y1, x2, y2, t0, col = INK, w = 4) => { const n = Math.floor(Math.hypot(x2 - x1, y2 - y1) / 34); for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.55) / n; draw(rc.line(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * b, y1 + (y2 - y1) * b, o({ stroke: col, strokeWidth: w })), t0 + i * 0.02, 0.07, col); } };
+const tab = (t0) => { draw(rc.path('M 50 40 L 300 40 L 330 85 L 50 85 Z', o({ stroke: ORG, fill: '#f3d27a', fillStyle: 'solid' })), t0, 0.4, ORG); text('FILE #3 · HORMUZ', 66, 75, 32, INK, t0 + 0.2, 0.4); };
+
+CUR = SC.hook; tab(wt('Seven', 0, -0.5));
+for (let i = 0; i < 7; i++) { const x = 120 + (i % 4) * 160, y = 220 + Math.floor(i / 4) * 150; icon('1F6A2', x, y, 110, wt('tankers', 0, -0.6 + i * 0.08)); text('?', x + 45, y - 35, 50, RED, TL.events.name - 0.2 + i * 0.06, 0.15, 'middle'); }
+text('Iran: 7 tankers hit mines', 80, 520, 58, ORG, wt('mines', 0, -0.3));
+text('ship names: 0', 80, 600, 62, RED, TL.events.name - 0.1);
+icon('1F1FA-1F1F8', 130, 720, 90, wt('US', 0, -0.2)); text('US: “never happened”', 200, 740, 58, BLUE, wt('never', 0, -0.3));
+highlight(140, 830, 680, 90, wt('lying', 0, -0.3)); text('somebody is lying', 480, 895, 68, INK, wt('lying', 0, -0.2), 0.6, 'middle');
+text('the invisible mines', 480, 1020, 56, '#555', wt('invisible', 0, -0.3), 0.6, 'middle');
+
+CUR = SC.official; tab(wt('official', 0, -0.5));
+text('THE OFFICIAL STORY', 60, 170, 56, '#555', wt('official', 0, -0.2));
+icon('1F1EE-1F1F7', 120, 300, 90, wt('Iran', 0, -0.3)); icon('1F6E2', 230, 300, 90, wt('oil', 0, -0.3));
+dashed(80, 400, 880, 400, wt('blockades', 0, -0.3), BLUE, 6); text('US blockade · since July', 470, 450, 42, BLUE, wt('July', 0, -0.2));
+text('Mon: “breaking the blockade', 80, 560, 54, RED, wt('Monday', 0, -0.2)); text('has begun”', 80, 625, 54, RED, wt('begun', 0, -0.3));
+icon('1F6F3', 120, 730, 90, wt('threatens', 0, -0.2)); text('threat to US warships', 190, 745, 50, INK, wt('threatens', 0, 0));
+icon('1F4B8', 120, 880, 90, wt('oil', 1, -0.2)); text('oil money: dry by', 190, 880, 50, INK, wt('dry', 0, -0.3)); text('end of December?', 190, 940, 50, RED, wt('month', 0, -0.4));
+
+CUR = SC.mines; tab(wt('mines', 0, -0.6));
+text('THE MINES', 60, 170, 64, ORG, wt('mines', 0, -0.2));
+text('since Dec 13: IRGC reports', 80, 260, 48, INK, wt('December', 0, -0.2));
+for (let i = 0; i < 5; i++) { icon('1F6A2', 130 + i * 150, 360, 100, wt('tanker', 0, -0.2 + i * 0.12)); icon('1F525', 160 + i * 150, 330, 60, wt('Burning', 0, -0.3 + i * 0.08)); }
+icon('1F6E9', 820, 480, 80, wt('escort', 0, -0.2)); text('“under US air escort”', 360, 480, 44, INK, wt('escort', 0, -0.4));
+[['names', 'names'], ['flags', 'flags'], ['photos', 'photos']].forEach(([lab, tok], i) => { cross(90 + i * 280, 550, 50, wt(tok, 0, -0.1)); text(lab, 160 + i * 280, 590, 54, INK, wt(tok, 0, -0.2)); });
+draw(rc.line(80, 680, 880, 680, o({ strokeWidth: 2 })), wt('Central', 0, -0.4), 0.3);
+icon('1F1FA-1F1F8', 120, 780, 90, wt('Central', 0, -0.2)); text('CENTCOM: no ship hit a mine', 190, 770, 48, BLUE, wt('Central', 0, 0)); text('in recognized lanes', 190, 830, 48, BLUE, wt('lanes', 0, -0.3));
+stamp('NONE', 480, 960, 260, RED, TL.events.none - 0.2, -6, 72);
+
+CUR = SC.projectiles; tab(wt('logged', 0, -0.6));
+text('INDEPENDENTLY LOGGED', 60, 170, 58, GREEN, wt('logged', 0, -0.2));
+text('JMIC: 3 tankers struck', 80, 280, 60, INK, wt('three', 0, -0.3)); text('since early December', 80, 340, 46, '#555', wt('early', 0, -0.2));
+for (let i = 0; i < 3; i++) icon('1F6A2', 160 + i * 170, 450, 110, wt('struck', 0, -0.2 + i * 0.1));
+arrow(80, 600, 260, 470, wt('projectiles', 0, -0.4), RED); arrow(560, 620, 420, 480, wt('projectiles', 0, -0.2), RED); icon('1F4A5', 330, 470, 120, wt('projectiles', 0, 0));
+text('Dec 7: unidentified projectiles', 80, 680, 50, RED, wt('seventh', 0, -0.3)); stamp('NOT MINES', 760, 600, 280, ORG, wt('Not', 0, -0.1), -6, 50);
+draw(rc.line(80, 760, 880, 760, o({ strokeWidth: 2 })), wt('late', 0, -0.4), 0.3);
+icon('1F6A4', 130, 860, 90, wt('drone', 0, -0.2)); text('Nov 29: US destroys Iranian', 200, 860, 46, INK, wt('destroyed', 0, -0.2)); text('drone boat laying mines', 200, 915, 46, RED, wt('laying', 0, -0.3));
+
+CUR = SC.ghosts; tab(wt('ghosts', 0, -0.6));
+text('THE GHOSTS', 60, 170, 64, '#555', wt('ghosts', 0, -0.3));
+icon('1F47B', 150, 320, 160, wt('ghosts', 0, 0));
+text('fake positions', 280, 300, 54, INK, wt('fake', 0, -0.3)); text('fake flags (“Iraqi”)', 280, 370, 54, INK, wt('Iraqi', 0, -0.4));
+icon('1F4E1', 130, 560, 100, wt('signaled', 0, -0.4)); text('tanker with no history:', 210, 550, 50, INK, wt('history', 0, -0.4)); text('“slipped the blockade”', 210, 610, 50, ORG, wt('slipped', 0, -0.3));
+icon('1F6A2', 480, 820, 160, wt('Trackers', 0, -0.4)); cross(380, 720, 200, TL.events.ghost - 0.2, RED, 9);
+stamp('DOES NOT EXIST', 480, 990, 460, RED, TL.events.ghost, -4, 56);
+
+CUR = SC.cables; tab(wt('threat', 0, -0.6));
+text('THE REAL THREAT', 60, 170, 64, RED, wt('threat', 0, -0.2));
+icon('1F1EE-1F1F7', 120, 290, 90, wt('security', 0, -0.2)); text('Iran’s security chief:', 190, 300, 50, INK, wt('security', 0, 0));
+icon('1F5A5', 200, 460, 140, wt('data', 0, -0.3)); text('US-linked', 320, 440, 50, INK, wt('AI', 0, -0.2)); text('AI data centers', 320, 500, 56, RED, wt('centers', 0, -0.3));
+draw(rc.path('M 80 650 Q 240 600 400 650 T 720 650 T 900 640', o({ stroke: BLUE, strokeWidth: 6 })), wt('undersea', 0, -0.2), 0.8, BLUE); icon('1F30A', 160, 720, 80, wt('cables', 0, -0.3)); text('undersea cables', 240, 735, 54, BLUE, wt('cables', 0, -0.1));
+draw(rc.line(80, 810, 880, 810, o({ strokeWidth: 2 })), wt('already', 0, -0.4), 0.3);
+text('already hit in 2026:', 80, 890, 50, '#555', wt('already', 0, -0.2)); text('Amazon & Oracle sites', 80, 960, 60, RED, wt('Amazon', 0, -0.2));
+
+CUR = SC.theories; tab(wt('lying', 0, -0.6));
+text('WHO’S LYING?', 60, 170, 70, INK, wt('lying', 0, -0.3));
+draw(rc.line(480, 230, 480, 760, o({ strokeWidth: 3 })), wt('Theory', 0, -0.2), 0.4);
+text('THEORY 1', 60, 290, 54, ORG, wt('one', 0, -0.2)); icon('1F4F0', 150, 410, 110, wt('headlines', 0, -0.3)); text('war by headline', 60, 530, 44, INK, wt('headlines', 0, -0.1)); text('insurers scared,', 60, 600, 40, '#555', wt('insurers', 0, -0.2)); text('oil price up', 60, 650, 40, '#555', wt('oil', 0, -0.2));
+text('THEORY 2', 510, 290, 54, BLUE, wt('two', 0, -0.2)); icon('1F648', 640, 410, 110, wt('hiding', 0, -0.3)); text('US hiding damage', 510, 530, 44, INK, wt('damage', 0, -0.3));
+highlight(140, 840, 680, 95, wt('information', 0, -0.3)); text('information war', 480, 910, 74, RED, wt('information', 0, -0.2), 0.6, 'middle');
+
+CUR = SC.verdict; tab(wt('proven', 0, -0.8));
+text('PROVEN', 60, 180, 64, GREEN, wt('proven', 0, -0.3));
+[['3 tankers struck', 'three'], ['a blockade', 'blockade'], ['a threat', 'threat']].forEach(([lab, tok], i) => { check(70, 270 + i * 85, 44, wt(tok, 0, -0.2)); text(lab, 140, 280 + i * 85, 52, INK, wt(tok, 0, -0.1)); });
+text('NOT PROVEN', 60, 590, 64, RED, wt('Not', 0, -0.2));
+[['a single mine hit', 'mine'], ['a single named ship', 'named']].forEach(([lab, tok], i) => { cross(70, 640 + i * 85, 40, wt(tok, 0, -0.2)); text(lab, 140, 675 + i * 85, 52, INK, wt(tok, 0, -0.1)); });
+stamp('FILE OPEN', 480, 970, 420, RED, wt('open', 0, -0.4), -5, 76);
+
+CUR = SC.cta;
+highlight(150, 340, 660, 130, wt('Verify', 0, -0.3));
+text('VERIFY ME!', 480, 445, 136, RED, wt('Verify', 0, -0.1), 0.7, 'middle');
+draw(rc.ellipse(480, 400, 780, 230, o({ stroke: RED, strokeWidth: 5 })), wt('Verify', 0, 0.5), 0.6, RED);
+text('Sources ↓ in the description', 480, 680, 60, INK, wt('Sources', 0, -0.1), 1.0, 'middle');
+text('THE DECODER', 480, 840, 70, BLUE, wt('Verify', 0, 0.9), 0.8, 'middle');
+icon('1F50E', 150, 665, 90, wt('Sources', 0, -0.2)); icon('270D', 810, 840, 90, wt('Verify', 0, 1.2));
+} else if (EP === 'file_g20_en') {
+// portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
+const ORG = '#e0a100';
+const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
+  const n = rc.rectangle(cx - w / 2, cy - 48, w, 96, o({ stroke: col, strokeWidth: 7 })); st.appendChild(n); draw(n, t0, 0.35, col); st.appendChild(CUR.g.lastChild);
+  text(txt, cx, cy + 22, fs, col, t0 + 0.2, 0.45, 'middle', rot); };
+const tab = (t0) => { draw(rc.path('M 50 40 L 300 40 L 330 85 L 50 85 Z', o({ stroke: ORG, fill: '#f3d27a', fillStyle: 'solid' })), t0, 0.4, ORG); text('FILE #2 · DORAL G20', 66, 75, 30, INK, t0 + 0.2, 0.4); };
+const chair = (x, y, code, lab, col, t0, out = false) => { draw(rc.rectangle(x - 70, y - 70, 140, 140, o({ stroke: col, strokeWidth: 5, fill: '#fffdf7', fillStyle: 'solid' })), t0, 0.35, col); icon(code, x, y - 5, 90, t0 + 0.15); text(lab, x, y + 115, 40, col, t0 + 0.25, 0.4, 'middle'); if (out) cross(x - 55, y - 55, 110, t0 + 0.6, RED, 8); };
+
+CUR = SC.hook; tab(wt('most', 0, -0.5));
+icon('26F3', 200, 300, 220, wt('golf', 0, -0.4)); text('G20', 380, 300, 140, INK, wt('summit', 0, -0.3), 0.6);
+text('at the president’s own resort', 80, 470, 52, RED, wt('resort', 0, -0.3));
+chair(220, 660, '1F1F7-1F1FA', 'Russia: IN', GREEN, wt('Russia', 0, -0.2));
+chair(650, 660, '1F1FF-1F1E6', 'founding member: OUT', RED, wt('founding', 0, -0.2), true);
+highlight(260, 920, 440, 85, wt('File', 0, -0.3)); text('the Doral file', 480, 985, 64, INK, wt('File', 0, -0.1), 0.6, 'middle');
+
+CUR = SC.official; tab(wt('official', 0, -0.5));
+text('THE OFFICIAL STORY', 60, 170, 56, '#555', wt('official', 0, -0.2));
+text('20 economies · Miami', 80, 280, 62, INK, wt('twenty', 0, -0.2));
+[['1F4C8', 'trade', 'trade'], ['26A1', 'energy', 'energy'], ['1F916', 'AI', 'AI']].forEach(([c, lab, tok], i) => { icon(c, 150 + i * 260, 410, 100, wt(tok, 0, -0.2)); text(lab, 150 + i * 260, 510, 46, INK, wt(tok, 0, 0), 0.3, 'middle'); });
+draw(rc.line(80, 580, 880, 580, o({ strokeWidth: 2 })), wt('China', 0, -0.4), 0.3);
+icon('1F1FA-1F1F8', 130, 680, 90, wt('US', 0, -0.2)); icon('1F91D', 250, 680, 90, wt('extend', 0, -0.3)); icon('1F1E8-1F1F3', 370, 680, 90, wt('China', 0, -0.2)); text('truce extension (expected)', 440, 695, 40, INK, wt('truce', 0, -0.2));
+text('deals:', 80, 860, 52, INK, wt('deals', 0, -0.3)); icon('1F1FB-1F1F3', 290, 845, 90, wt('Vietnam', 0, -0.2)); icon('1F1EE-1F1F3', 420, 845, 90, wt('India', 0, -0.2));
+
+CUR = SC.money; tab(wt('follow', 0, -0.6));
+text('FOLLOW THE MONEY', 60, 170, 64, GREEN, wt('follow', 0, -0.2));
+icon('1F3E8', 140, 320, 130, wt('venue', 0, -0.2)); text('Trump National Doral', 230, 310, 54, INK, wt('Doral', 0, -0.3)); text('owned by the president', 230, 370, 46, RED, wt('owned', 0, -0.2));
+text('White House: “at cost, no profit”', 80, 490, 48, BLUE, wt('White', 0, -0.2));
+icon('1F4D2', 120, 590, 90, wt('rates', 0, -0.3)); text('rates:', 190, 605, 50, INK, wt('rates', 0, -0.1)); stamp('UNDISCLOSED', 560, 590, 330, RED, wt('disclosed', 0, -0.3), -5, 46);
+for (let i = 0; i < 5; i++) icon('1F6CF', 130 + i * 90, 730, 80, TL.events.rooms - 0.3 + i * 0.12);
+text('5 rooms per delegation', 590, 745, 40, INK, TL.events.rooms + 0.3);
+text('2019: Doral G7 plan →', 80, 900, 50, '#555', wt('2019', 0, -0.2)); stamp('DROPPED', 760, 890, 250, ORG, wt('backed', 0, -0.2), -6, 50);
+
+CUR = SC.guests; tab(wt('guest', 0, -0.6));
+text('THE GUEST LIST', 60, 170, 64, INK, wt('guest', 0, -0.2));
+chair(170, 360, '1F1F7-1F1FA', 'Putin · video', GREEN, wt('Putin', 0, -0.2)); text('invited by Trump', 170, 525, 36, RED, TL.events.invite, 0.4, 'middle');
+chair(480, 360, '1F1FA-1F1E6', 'Zelenskyy', RED, wt('Zelenskyy', 0, -0.2), true);
+chair(170, 720, '1F1FF-1F1E6', 'South Africa', RED, wt('South', 0, -0.2), true); text('“white farmers” claims —', 80, 900, 40, INK, wt('white', 0, -0.2)); text('Pretoria rejects', 80, 945, 40, BLUE, wt('Pretoria', 0, -0.2));
+chair(600, 720, '1F1F8-1F1E6', 'MBS cancels', ORG, wt('Saudi', 0, -0.2)); icon('1F680', 760, 640, 70, wt('Houthi', 0, -0.2), 40); text('after Houthi strike on Riyadh', 600, 1000, 40, ORG, wt('Riyadh', 0, -0.4), 0.5, 'middle');
+
+CUR = SC.fog; tab(wt('fog', 0, -0.6));
+text('THE FOG', 60, 175, 72, '#555', wt('fog', 0, -0.3));
+icon('1F4F1', 130, 340, 140, wt('viral', 0, -0.3), -8); text('“your friend Putin” quote', 230, 320, 50, INK, wt('quote', 0, -0.2)); text('slamming Trump at the G20', 230, 375, 42, '#555', wt('slamming', 0, -0.2));
+stamp('NEVER SAID', 560, 490, 380, RED, wt('Never', 0, -0.1), -5, 62);
+draw(rc.rectangle(80, 620, 380, 240, o({ strokeWidth: 5, fill: '#1d2433', fillStyle: 'solid' })), wt('video', 0, -0.3), 0.4); icon('1F4F9', 270, 740, 110, wt('video', 0, 0));
+text('Nigeria’s president', 500, 700, 48, INK, wt('Nigeria', 0, -0.2)); text('“at the summit”', 500, 760, 48, INK, wt('summit', 0, -0.2));
+stamp('FROM 2023', 560, 940, 340, RED, wt('2023', 0, -0.4), -4, 62);
+
+CUR = SC.theories; tab(wt('theory', 0, -0.6));
+text('TWO READINGS', 60, 170, 64, INK, wt('theory', 0, -0.3));
+draw(rc.line(480, 230, 480, 760, o({ strokeWidth: 3 })), wt('Critics', 0, -0.2), 0.4);
+text('CRITICS', 70, 290, 54, RED, wt('Critics', 0, -0.2)); icon('1F3AA', 150, 420, 120, wt('showroom', 0, -0.3)); text('summit as', 80, 540, 46, INK, wt('showroom', 0, -0.1)); text('showroom', 80, 590, 46, INK, wt('showroom', 0, 0.2)); icon('1F381', 150, 680, 90, wt('reward', 0, -0.3)); text('guest list = reward?', 60, 760, 40, RED, wt('reward', 0, 0));
+text('SUPPORTERS', 510, 290, 54, BLUE, wt('Supporters', 0, -0.2)); icon('1F91D', 640, 420, 120, wt('deals', 0, -0.3)); text('own stage,', 520, 540, 46, INK, wt('stage', 0, -0.2)); text('fast deals', 520, 590, 46, INK, wt('fast', 0, -0.2));
+icon('1F4F0', 120, 900, 90, wt('NPR', 0, -0.3)); text('NPR: “Trump puts himself', 190, 890, 46, INK, wt('headline', 0, -0.2)); text('at the center”', 190, 945, 46, INK, wt('center', 0, -0.3));
+
+CUR = SC.verdict; tab(wt('proven', 0, -0.8));
+text('PROVEN', 60, 180, 64, GREEN, wt('proven', 0, -0.3));
+[['the venue', 'venue'], ['the invitations', 'invitations'], ['the exclusions', 'exclusions']].forEach(([lab, tok], i) => { check(70, 270 + i * 85, 44, wt(tok, 0, -0.2)); text(lab, 140, 280 + i * 85, 50, INK, wt(tok, 0, -0.1)); });
+text('NOT PROVEN', 60, 590, 64, RED, wt('Not', 0, -0.2));
+cross(70, 640, 40, wt('profited', 0, -0.3)); text('that anyone profited', 140, 675, 50, INK, wt('profited', 0, -0.1));
+icon('1F512', 160, 830, 110, TL.events.closed - 0.3); text('books: closed', 250, 850, 64, RED, TL.events.closed);
+stamp('FILE OPEN', 480, 990, 420, RED, wt('open', 0, -0.4), -5, 76);
+
+CUR = SC.cta;
+highlight(150, 340, 660, 130, wt('Verify', 0, -0.3));
+text('VERIFY ME!', 480, 445, 136, RED, wt('Verify', 0, -0.1), 0.7, 'middle');
+draw(rc.ellipse(480, 400, 780, 230, o({ stroke: RED, strokeWidth: 5 })), wt('Verify', 0, 0.5), 0.6, RED);
+text('Sources ↓ in the description', 480, 680, 60, INK, wt('Sources', 0, -0.1), 1.0, 'middle');
+text('THE DECODER', 480, 840, 70, BLUE, wt('Verify', 0, 0.9), 0.8, 'middle');
+icon('1F50E', 150, 665, 90, wt('Sources', 0, -0.2)); icon('270D', 810, 840, 90, wt('Verify', 0, 1.2));
 } else if (EP === 'file_baric_en') {
 // portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
 const ORG = '#e0a100';

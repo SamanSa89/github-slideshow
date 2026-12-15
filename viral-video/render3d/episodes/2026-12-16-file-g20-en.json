@@ -1,0 +1,31 @@
+{
+ "scenes": [
+  ["hook", "The most powerful summit on earth, held at the president's own golf *resort.* Russia gets a seat. A founding member gets locked *out.* Decoder File number two: the Doral G20."],
+  ["official", "The official story: twenty leading economies meet in Miami to talk trade, energy and AI. The US and China are expected to extend their trade truce. Trump signs deals with Vietnam and India."],
+  ["money", "Now follow the money. The venue is Trump National Doral, owned by the president. The White House says: at cost, no profit. But the rates have not been *disclosed,* and diplomats say delegations were offered five rooms each. In 2019, Trump tried this once before, for the G7, and backed *down.*"],
+  ["guests", "Then the guest list. Putin joins by video, at Trump's *invitation.* Zelenskyy: not invited. South Africa, a founding member: shut out, over claims about white farmers that Pretoria rejects. And Saudi Arabia's crown prince cancels, after a Houthi strike on *Riyadh.*"],
+  ["fog", "And the fog. A viral quote of a leader slamming Trump over his friend Putin? Never said. A video of Nigeria's president at the summit? From *2023.*"],
+  ["theories", "So what's the theory? Critics: a summit turned into a showroom, with the guest list as a *reward* system. Supporters: a president using his own stage to cut deals fast. Even NPR's headline: Trump puts himself at the *center.*"],
+  ["verdict", "What's proven: the venue, the invitations, the exclusions. Not proven: that anyone profited, because the books are *closed.* This file stays open."],
+  ["cta", "Don't trust me. *Verify me.* Sources are in the description."]
+ ],
+ "booms": [["hook", "out"], ["cta", "Verify"]],
+ "riser": "verdict",
+ "events": {"rooms": ["money", "five"], "invite": ["guests", "invitation"], "closed": ["verdict", "closed"]},
+ "chyrons": [
+  ["hook", "DECODER FILE #2", "THE DORAL G20 · MIAMI, DEC 14–15", null],
+  ["official", "G20 · OFFICIAL AGENDA", "TRADE · ENERGY · AI", null],
+  ["official", "EXPECTED", "US–CHINA TRADE TRUCE EXTENSION", "truce"],
+  ["money", "TRUMP NATIONAL DORAL", "SUMMIT AT THE PRESIDENT'S OWN RESORT", null],
+  ["money", "WHITE HOUSE", "“AT COST, NO PROFIT” · RATES NOT DISCLOSED", "White"],
+  ["money", "WASHINGTON POST", "DELEGATIONS OFFERED FIVE ROOMS EACH", "diplomats"],
+  ["money", "2019", "TRUMP'S DORAL G7 PLAN DROPPED AFTER BACKLASH", "2019"],
+  ["guests", "AT TRUMP'S INVITATION", "PUTIN JOINS BY VIDEO · ZELENSKYY NOT INVITED", null],
+  ["guests", "FOUNDING MEMBER", "SOUTH AFRICA EXCLUDED", "South"],
+  ["guests", "SAUDI ARABIA", "MBS CANCELS AFTER HOUTHI STRIKE ON RIYADH", "Saudi"],
+  ["fog", "FACT CHECK", "VIRAL G20 QUOTE: NEVER SAID · VIDEO: FROM 2023", null],
+  ["theories", "TWO READINGS · OPINION", "SHOWROOM & REWARDS — OR FAST DEALS?", null],
+  ["verdict", "FILE STATUS", "OPEN · PROFIT NOT PROVEN · BOOKS CLOSED", null],
+  ["cta", "VERIFY ME", "SOURCES IN THE DESCRIPTION", null]
+ ]
+}

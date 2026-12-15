@@ -1,0 +1,33 @@
+{
+ "scenes": [
+  ["hook", "Seven tankers hit mines, says Iran. Not one ship has a *name.* The US says it never happened. Somebody is lying in the Strait of Hormuz. Decoder File number three: the invisible mines."],
+  ["official", "The official story: since July, the US Navy blockades Iran's oil. On Monday, Iran declares: breaking the blockade has *begun,* and threatens American warships. Analysts say Tehran's oil money could run dry by the end of this month."],
+  ["mines", "Now the mines. Since December thirteenth, the Revolutionary Guards report tanker after tanker hitting mines, some under US air escort. Burning, they say. But no names, no flags, no photos. Central Command: no ship has hit a mine in the recognized lanes. *None.*"],
+  ["projectiles", "Here's what's independently logged. A maritime center counts three tankers struck since early December. Two of them on December seventh, by unidentified *projectiles.* Not mines. And in late November, the US destroyed an Iranian drone boat caught laying mines."],
+  ["ghosts", "And then there are the ghosts. Tankers that broadcast fake positions. Ships posing as Iraqi vessels. Last month, a tanker with no history signaled it had slipped the blockade. Trackers say it does not *exist.*"],
+  ["cables", "Then the threat that should worry you most. Iran's security chief warns of strikes on US-linked AI data centers in the Gulf, even on the undersea *cables.* Iran already hit Amazon and Oracle sites earlier this year."],
+  ["theories", "So who's lying? Theory one: Iran is fighting with headlines, scaring insurers and pushing up oil. Theory two: the US is hiding damage. Either way, this is an information *war.*"],
+  ["verdict", "What's proven: three tankers struck, a blockade, a threat. Not proven: a single mine hit, or a single named ship. This file stays *open.*"],
+  ["cta", "Don't trust me. *Verify me.* Sources are in the description."]
+ ],
+ "booms": [["hook", "lying"], ["projectiles", "projectiles"], ["cta", "Verify"]],
+ "riser": "verdict",
+ "events": {"name": ["hook", "name"], "none": ["mines", "None"], "ghost": ["ghosts", "exist"]},
+ "chyrons": [
+  ["hook", "DECODER FILE #3", "THE INVISIBLE MINES · STRAIT OF HORMUZ", null],
+  ["official", "SINCE JULY 2026", "US NAVAL BLOCKADE OF IRANIAN OIL", null],
+  ["official", "TEHRAN · DEC 15", "IRAN: “BLOCKADE-BREAKING HAS BEGUN”", "Monday"],
+  ["official", "ANALYSTS · CNBC", "IRAN'S OIL MONEY MAY RUN OUT THIS MONTH", "Analysts"],
+  ["mines", "IRGC CLAIM · UNVERIFIED", "TANKERS “HIT MINES” · NO SHIPS NAMED", null],
+  ["mines", "US CENTCOM", "“NO SHIP HAS HIT A MINE IN RECOGNIZED LANES”", "Central"],
+  ["projectiles", "JOINT MARITIME INFORMATION CENTER", "3 TANKERS STRUCK SINCE EARLY DECEMBER", null],
+  ["projectiles", "DEC 7", "TWO HIT BY UNIDENTIFIED PROJECTILES", "Two"],
+  ["projectiles", "CENTCOM · NOV 29", "IRANIAN MINE-LAYING DRONE BOAT DESTROYED", "late"],
+  ["ghosts", "SHIP TRACKERS", "SPOOFED POSITIONS · FAKE FLAGS · A TANKER THAT DOESN'T EXIST", null],
+  ["cables", "IRAN'S SECURITY CHIEF REZAEI", "THREAT: AI DATA CENTERS & UNDERSEA CABLES", null],
+  ["cables", "EARLIER IN 2026", "AMAZON & ORACLE SITES IN THE GULF HIT", "already"],
+  ["theories", "TWO THEORIES · UNPROVEN", "HEADLINE WAR — OR HIDDEN DAMAGE?", null],
+  ["verdict", "FILE STATUS", "OPEN · NO MINE HIT VERIFIED · NO SHIP NAMED", null],
+  ["cta", "VERIFY ME", "SOURCES IN THE DESCRIPTION", null]
+ ]
+}

@@ -5,7 +5,8 @@ matches best (speech vs. pause, syllable rhythm), prefer continuing the current 
 re-using the same stretch, and cross-fade at cuts. Gestures and expressions are real HeyGen motion;
 the lips follow the rhythm of the new voice (not phoneme-exact), which reads fine at picture-in-picture size.
 
-usage: python3 anchor_retime.py target_timeline.json out.mp4 src1.mp4:src1_timeline.json [src2.mp4:tl2.json ...]
+usage: python3 anchor_retime.py target_timeline.json out.mp4 src1.mp4 [src2.mp4 ...]   (envelopes from the audio tracks;
+       optional src.mp4:timeline.json only used when no voice.wav sits next to the target timeline)
 env:   CROP=x,y,w,h (source crop, default 160,960,760,760)  SIZE=output px (default 320)
 Output: a SIZE x SIZE green-screen video (anchor head + shoulders), same fps as the target timeline.
 """
@@ -17,9 +18,24 @@ SRCS = [a.split(":") for a in sys.argv[3:]]
 CX, CY, CW, CH = map(int, os.environ.get("CROP", "160,960,760,760").split(","))
 S = int(os.environ.get("SIZE", "320"))
 tl = json.load(open(TGT)); FPS = tl["fps"]
-mt = np.array(tl["mouth"], np.float32)
 NT = int(tl["total"] * FPS)
-mt = np.pad(mt, (0, max(0, NT - len(mt))))[:NT]
+
+def env_from_audio(path, n=None):
+    """Speech envelope per video frame (RMS of the audio track, compressed) - same measure for sources and target."""
+    sr = 16000
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    hop = sr / FPS; m = int(len(a) / hop)
+    e = np.array([np.sqrt(np.mean(a[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-9) for i in range(m)], np.float32)
+    e = np.convolve(e, np.ones(3) / 3, "same") ** 0.6
+    if n is not None: e = np.pad(e, (0, max(0, n - len(e))))[:n]
+    return e
+
+TV = os.path.join(os.path.dirname(TGT), "voice.wav")     # target voice next to the timeline
+if os.path.exists(TV):
+    mt = env_from_audio(TV, NT)
+else:
+    mt = np.array(tl["mouth"], np.float32); mt = np.pad(mt, (0, max(0, NT - len(mt))))[:NT]
 
 def norm(m):
     p = np.percentile(m[m > 0.02], 90) if (m > 0.02).any() else 1.0
@@ -27,8 +43,12 @@ def norm(m):
 
 # ---- decode sources (cropped + scaled) into one frame bank
 frames, env, valid = [], [], []
-for vid, stl in SRCS:
-    t = json.load(open(stl)); m = np.array(t["mouth"], np.float32)
+for src in SRCS:
+    vid = src[0]
+    if len(src) > 1 and os.path.exists(TV) is False:
+        m = np.array(json.load(open(src[1]))["mouth"], np.float32)
+    else:
+        m = env_from_audio(vid)                                      # envelope straight from the HeyGen video's own audio
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", vid, "-vf", f"fps={FPS},crop={CW}:{CH}:{CX}:{CY},scale={S}:{S}:flags=lanczos",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     n = len(raw) // (S * S * 3)
