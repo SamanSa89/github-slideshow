@@ -1,0 +1,30 @@
+{
+ "scenes": [
+  ["hook", "Dreimal pro Woche stellen Journalisten der Bundesregierung Fragen. Diese Woche: klare Worte für Moskau. Und bei allem anderen? *Schweigen.* Die Decoder-Akte Regierungspressekonferenz."],
+  ["kuba", "Frage eins: Russland. Antwort: Aggressor, keine Normalisierung, mehr *Druck.* Frage zwei: Die USA stellen Kuba laut Berichten ein Ultimatum, Exil oder Invasion. Antwort: Man wolle nicht *vorgreifen.* Differenzen solle man im direkten Kontakt lösen. Ob eine Invasion völkerrechtswidrig wäre? Bleibt offen."],
+  ["leuna", "Frage drei: Leuna. Laut einem Bericht des Wirtschaftsministeriums drohen im Chemiepark ab Januar Abschaltungen, wegen der Energiepreise. Antwort: Man sehe die Lage durchaus in *Sorge.* Ob Berlin die Folgen vorher geprüft hat? Keine Antwort. Ob die Versorgung der Bundeswehr betroffen ist? Das werde man *prüfen.*"],
+  ["zelle", "Frage vier: In der EU-Kommission arbeitet laut Berichten eine neue Geheimdienstzelle direkt für Ursula von der Leyen, mit Geheimdienstlern aus sechs Staaten, auch aus Deutschland. Antwort von Vize-Sprecher Hille: Zu Nachrichtendiensten äußere man sich nur in den Gremien des Bundestages. Das Innenministerium spricht von *Plänen.* Obwohl die Einheit offenbar längst arbeitet."],
+  ["bnd", "Frage fünf, eine Woche zuvor: Der BND baut laut WDR eine Einheit, die mit der Bundeswehr Ziele in Russland aufklären soll. Koordinaten für die Ukraine. Regierungssprecher Kornelius: Eine Mitwirkung an Angriffen sehe das Gesetz nicht vor. Deutschland sei Unterstützer, keine *Kriegspartei.* Aus der Opposition kommt scharfe Kritik."],
+  ["klar", "Und was war wirklich klar? Die Musterung ist wieder Pflicht, für alle Männer ab achtzehn. Nur die Organisation dafür muss erst wieder *aufgebaut* werden."],
+  ["verdict", "Belegt ist: Bei Russland klare Worte. Bei Kuba, Leuna, Geheimdiensten und BND: ausweichen, vertagen, auf Gremien verweisen. Diplomatie, oder ein *Muster?* Du entscheidest. Aber auf Grundlage von Fakten."],
+  ["cta", "Vertrau mir nicht. *Prüf mich.* Quellen in der Beschreibung."]
+ ],
+ "booms": [["hook", "Schweigen"], ["cta", "Prüf"]],
+ "riser": "verdict",
+ "events": {"druck": ["kuba", "Druck"], "sorge": ["leuna", "Sorge"], "plaene": ["zelle", "Plänen"]},
+ "chyrons": [
+  ["hook", "DECODER-AKTE", "REGIERUNGSPRESSEKONFERENZ · DEZEMBER 2026", null],
+  ["kuba", "REGPK · 14.12.2026", "RUSSLAND: „AGGRESSOR, KEINE NORMALISIERUNG“", null],
+  ["kuba", "BERICHTE · UNBESTÄTIGT", "US-ULTIMATUM AN KUBA: EXIL ODER INVASION", "USA"],
+  ["kuba", "REGIERUNGSSEITE", "„NICHT VORGREIFEN“ · VÖLKERRECHT: OFFEN", "Antwort:"],
+  ["leuna", "BERICHT BMWE · 7.12.", "LEUNA: ABSCHALTUNGEN AB JANUAR MÖGLICH", null],
+  ["leuna", "REGIERUNG", "„DURCHAUS IN SORGE“ · NACHFRAGEN OFFEN", "Sorge"],
+  ["zelle", "BERICHTE", "GEHEIMDIENSTZELLE BEI VON DER LEYEN", null],
+  ["zelle", "STELLV. REGIERUNGSSPRECHER HILLE", "„NUR IN DEN GREMIEN DES BUNDESTAGES“", "Hille"],
+  ["bnd", "WDR · REGPK 7.12.", "BND-EINHEIT: ZIELAUFKLÄRUNG IN RUSSLAND", null],
+  ["bnd", "REGIERUNGSSPRECHER KORNELIUS", "„MITWIRKUNG AN ANGRIFFEN NICHT VORGESEHEN“", "Kornelius"],
+  ["klar", "NEUER WEHRDIENST", "MUSTERUNG WIEDER PFLICHT AB 18", null],
+  ["verdict", "DU ENTSCHEIDEST", "DIPLOMATIE ODER MUSTER?", null],
+  ["cta", "PRÜF MICH", "QUELLEN IN DER BESCHREIBUNG", null]
+ ]
+}

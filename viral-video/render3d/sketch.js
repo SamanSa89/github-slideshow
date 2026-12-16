@@ -164,6 +164,77 @@ text('Sources ↓ in the description', 480, 460, 58, INK, wt('Sources'), 1.0, 'm
 text('THE DECODER', 480, 600, 64, BLUE, wt('Decoder', 0, -0.2), 0.8, 'middle');
 icon('1F50E', 150, 445, 90, wt('Sources', 0, -0.2)); icon('270D', 800, 600, 90, wt('Decoder', 0, 0.1));
 
+} else if (EP === 'regpk_de') {
+// portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
+const ORG = '#e0a100';
+const stamp = (txt, cx, cy, w, col, t0, rot = -7, fs = 60) => { const st = document.createElementNS(NS, 'g'); st.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); CUR.g.appendChild(st);
+  const n = rc.rectangle(cx - w / 2, cy - 48, w, 96, o({ stroke: col, strokeWidth: 7 })); st.appendChild(n); draw(n, t0, 0.35, col); st.appendChild(CUR.g.lastChild);
+  text(txt, cx, cy + 22, fs, col, t0 + 0.2, 0.45, 'middle', rot); };
+const tab = (t0) => { draw(rc.path('M 50 40 L 300 40 L 330 85 L 50 85 Z', o({ stroke: ORG, fill: '#f3d27a', fillStyle: 'solid' })), t0, 0.4, ORG); text('AKTE · REGPK', 70, 75, 34, INK, t0 + 0.2, 0.4); };
+const bubble = (x, y, w, h, col, t0, tail = 'left') => { draw(rc.rectangle(x, y, w, h, o({ stroke: col, strokeWidth: 4, fill: '#fffdf7', fillStyle: 'solid' })), t0, 0.4, col);
+  const tx = tail === 'left' ? x + 40 : x + w - 70; draw(rc.linearPath([[tx, y + h], [tx + 10, y + h + 34], [tx + 34, y + h]], o({ stroke: col, strokeWidth: 4 })), t0 + 0.3, 0.2, col); };
+const frage = (n, lab, col, t0) => { draw(rc.circle(105, 175, 80, o({ stroke: col, strokeWidth: 5 })), t0, 0.3, col); text(String(n), 105, 195, 56, col, t0 + 0.1, 0.2, 'middle'); text(lab, 165, 195, 60, col, t0 + 0.2, 0.5); };
+
+CUR = SC.hook; tab(wt('Dreimal', 0, -0.5));
+icon('1F3A4', 150, 270, 150, wt('Journalisten', 0, -0.3)); text('Regierungs-', 250, 250, 60, INK, wt('Bundesregierung', 0, -0.3)); text('pressekonferenz', 250, 315, 60, INK, wt('Fragen', 0, -0.3));
+text('3× pro Woche', 250, 380, 44, '#555', wt('Fragen', 0, 0.2));
+bubble(70, 470, 820, 120, GREEN, wt('Moskau', 0, -0.5)); icon('1F1F7-1F1FA', 140, 530, 80, wt('Moskau', 0, -0.2)); text('Moskau → klare Worte', 210, 550, 60, GREEN, wt('klare', 0, -0.2));
+bubble(70, 680, 820, 120, RED, wt('allem', 0, -0.3)); text('alles andere → ?', 210, 760, 60, RED, wt('anderen', 0, -0.3)); icon('1F910', 820, 740, 100, wt('Schweigen', 0, -0.2));
+highlight(170, 900, 620, 90, wt('Decoder-Akte', 0, -0.3)); text('die Decoder-Akte', 480, 965, 66, INK, wt('Decoder-Akte', 0, -0.2), 0.6, 'middle');
+
+CUR = SC.kuba; tab(wt('Frage', 0, -0.6));
+frage(1, 'Russland', GREEN, wt('Frage', 0, -0.2)); icon('1F1F7-1F1FA', 520, 175, 80, wt('Russland', 0, -0.1));
+bubble(70, 250, 820, 110, GREEN, wt('Aggressor', 0, -0.4)); text('„Aggressor · keine Normalisierung', 95, 300, 44, GREEN, wt('Aggressor', 0, -0.2)); text('· mehr Druck“', 95, 345, 44, GREEN, TL.events.druck - 0.4);
+draw(rc.line(80, 420, 880, 420, o({ strokeWidth: 2 })), wt('Frage', 1, -0.4), 0.3);
+draw(rc.circle(105, 495, 80, o({ stroke: RED, strokeWidth: 5 })), wt('Frage', 1, -0.2), 0.3, RED); text('2', 105, 515, 56, RED, wt('Frage', 1, -0.1), 0.2, 'middle'); text('Kuba', 165, 515, 60, RED, wt('Kuba', 0, -0.2));
+icon('1F1FA-1F1F8', 380, 495, 80, wt('USA', 0, -0.2)); arrow(430, 495, 520, 495, wt('Ultimatum', 0, -0.3), RED); icon('1F1E8-1F1FA', 570, 495, 80, wt('Kuba', 1, -0.2));
+text('Ultimatum (Berichte): Exil oder Invasion?', 80, 610, 42, INK, wt('Exil', 0, -0.4));
+bubble(70, 660, 820, 110, RED, wt('vorgreifen', 0, -0.6)); text('„nicht vorgreifen“ · „direkter Kontakt“', 95, 730, 44, RED, wt('vorgreifen', 0, -0.3));
+text('Völkerrechtswidrig?', 80, 900, 56, INK, wt('völkerrechtswidrig', 0, -0.4)); stamp('OFFEN', 740, 880, 230, ORG, wt('offen', 0, -0.2), -6, 60);
+
+CUR = SC.leuna; tab(wt('Leuna', 0, -0.8));
+frage(3, 'Leuna', ORG, wt('Frage', 0, -0.2)); icon('1F3ED', 470, 170, 100, wt('Leuna', 0, 0));
+text('BMWE-Bericht: Abschaltungen', 80, 310, 50, INK, wt('Bericht', 0, -0.2)); text('ab Januar möglich', 80, 370, 50, RED, wt('Januar', 0, -0.2)); icon('26A1', 800, 330, 90, wt('Energiepreise', 0, -0.2));
+bubble(70, 440, 820, 100, BLUE, TL.events.sorge - 1.2); text('„durchaus in Sorge“', 95, 510, 54, BLUE, TL.events.sorge - 0.8);
+text('vorher geprüft?', 80, 680, 54, INK, wt('geprüft', 0, -0.6)); cross(560, 640, 50, wt('Keine', 0, -0.1)); text('keine Antwort', 630, 680, 44, RED, wt('Keine', 0, 0.1));
+text('Bundeswehr betroffen?', 80, 820, 54, INK, wt('Bundeswehr', 0, -0.3)); icon('1F937', 680, 800, 90, wt('prüfen', 0, -0.5)); text('„prüfen“', 740, 900, 44, ORG, wt('prüfen', 0, -0.3), 0.4, 'middle');
+
+CUR = SC.zelle; tab(wt('Frage', 0, -0.6));
+frage(4, 'Geheimdienste', BLUE, wt('Frage', 0, -0.2));
+icon('1F1EA-1F1FA', 130, 320, 100, wt('EU-Kommission', 0, -0.2)); icon('1F575', 250, 320, 100, wt('Geheimdienstzelle', 0, -0.3));
+text('Zelle bei von der Leyen', 320, 315, 50, INK, wt('Leyen', 0, -0.4)); text('6 Staaten · auch DE (Berichte)', 320, 370, 40, '#555', wt('sechs', 0, -0.2));
+bubble(70, 440, 820, 120, BLUE, wt('Hille', 0, -0.3)); icon('1F3DB', 140, 500, 80, wt('Gremien', 0, -0.3)); text('Hille: „nur in den Gremien', 200, 495, 46, BLUE, wt('Nachrichtendiensten', 0, -0.2)); text('des Bundestages“', 200, 545, 46, BLUE, wt('Bundestages', 0, -0.3));
+text('Innenministerium: „Pläne“', 80, 700, 54, INK, TL.events.plaene - 0.6); text('Einheit arbeitet längst?', 80, 780, 54, RED, wt('längst', 0, -0.6));
+stamp('WIDERSPRUCH?', 480, 930, 480, ORG, wt('arbeitet', 1, 0), -4, 62);
+
+CUR = SC.bnd; tab(wt('Frage', 0, -0.6));
+frage(5, 'BND', RED, wt('Frage', 0, -0.2)); text('(RegPK 7.12.)', 330, 195, 38, '#555', wt('Woche', 0, -0.2));
+icon('1F3AF', 140, 330, 110, wt('Einheit', 0, -0.2)); text('BND-Einheit (WDR):', 220, 310, 46, INK, wt('BND', 0, -0.2)); text('Ziele in Russland', 220, 365, 50, RED, wt('Ziele', 0, -0.2));
+text('Koordinaten', 80, 470, 52, INK, wt('Koordinaten', 0, -0.2)); arrow(390, 455, 560, 455, wt('Koordinaten', 0, 0.2), RED); icon('1F1FA-1F1E6', 620, 450, 80, wt('Ukraine', 0, -0.2));
+bubble(70, 540, 820, 120, BLUE, wt('Kornelius', 0, -0.3)); text('Kornelius: „Mitwirkung an Angriffen', 95, 595, 42, BLUE, wt('Mitwirkung', 0, -0.2)); text('sieht das Gesetz nicht vor“', 95, 640, 42, BLUE, wt('Gesetz', 0, -0.2));
+text('Unterstützer ≠ Kriegspartei', 80, 780, 56, INK, wt('Unterstützer', 0, -0.2));
+icon('1F4E2', 130, 900, 90, wt('Opposition', 0, -0.2)); text('Opposition: scharfe Kritik', 200, 915, 54, RED, wt('Kritik', 0, -0.4));
+
+CUR = SC.klar; tab(wt('klar', 0, -0.6));
+text('WAS KLAR WAR', 60, 180, 64, GREEN, wt('klar', 0, -0.3));
+icon('1F4CB', 140, 350, 130, wt('Musterung', 0, -0.2)); text('Musterung:', 240, 340, 58, INK, wt('Musterung', 0, 0)); text('wieder Pflicht ab 18', 240, 410, 58, GREEN, wt('Pflicht', 0, -0.2)); check(820, 330, 60, wt('achtzehn', 0, -0.2));
+icon('1F6A7', 140, 620, 120, wt('Organisation', 0, -0.3)); text('Organisation dafür:', 240, 610, 52, INK, wt('Organisation', 0, -0.1)); text('muss neu aufgebaut werden', 240, 675, 52, ORG, TL.words.find(w => w.scene === 'klar' && w.w.startsWith('aufgebaut')).t0 - 0.5);
+
+CUR = SC.verdict; tab(wt('Belegt', 0, -0.4));
+text('BELEGT', 60, 180, 64, INK, wt('Belegt', 0, -0.2));
+check(70, 260, 44, wt('Russland', 0, -0.2)); text('Moskau: klare Worte', 140, 275, 54, GREEN, wt('Russland', 0, 0));
+[['Kuba', 'Kuba'], ['Leuna', 'Leuna'], ['Geheimdienste', 'Geheimdiensten'], ['BND', 'BND']].forEach(([lab, tok], i) => { text(lab, 80 + (i % 2) * 400, 400 + Math.floor(i / 2) * 70, 52, RED, wt(tok, 0, -0.1)); });
+text('ausweichen · vertagen · Gremien', 80, 600, 50, '#555', wt('ausweichen', 0, -0.2));
+text('Diplomatie', 230, 760, 62, INK, wt('Diplomatie', 0, -0.2), 0.5, 'middle'); text('oder', 480, 760, 44, '#555', wt('oder', 0, 0), 0.2, 'middle'); text('Muster?', 720, 760, 62, RED, wt('Muster', 0, -0.2), 0.5, 'middle');
+highlight(170, 880, 620, 100, wt('entscheidest', 0, -0.4)); text('DU ENTSCHEIDEST', 480, 955, 72, BLUE, wt('entscheidest', 0, -0.3), 0.6, 'middle');
+
+CUR = SC.cta;
+highlight(150, 340, 660, 130, wt('Prüf', 0, -0.3));
+text('PRÜF MICH!', 480, 445, 136, RED, wt('Prüf', 0, -0.1), 0.7, 'middle');
+draw(rc.ellipse(480, 400, 780, 230, o({ stroke: RED, strokeWidth: 5 })), wt('Prüf', 0, 0.5), 0.6, RED);
+text('Quellen ↓ in der Beschreibung', 480, 680, 60, INK, wt('Quellen', 0, -0.1), 1.0, 'middle');
+text('DER DECODER', 480, 840, 70, BLUE, wt('Prüf', 0, 0.9), 0.8, 'middle');
+icon('1F50E', 140, 665, 90, wt('Quellen', 0, -0.2)); icon('270D', 810, 840, 90, wt('Prüf', 0, 1.2));
 } else if (EP === 'file_hormuz_en') {
 // portrait board 960x1080; keep bx>720 && by<240 free (anchor picture-in-picture)
 const ORG = '#e0a100';
