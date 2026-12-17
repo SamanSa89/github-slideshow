@@ -24,13 +24,13 @@
 **Hinweis:** Die Mitschriften auf bundesregierung.de waren aus meiner Umgebung nicht abrufbar. Wörtliche Zitate stammen aus der Berichterstattung (v. a. Berliner Zeitung) und sollten vor dem Posten gegen die offiziellen Mitschriften (Links unten) gehalten werden.
 
 ## YouTube
-**Titel (Empfehlung):** `Bundespressekonferenz: Klare Worte für Moskau – Schweigen bei allem anderen? | Decoder-Akte`
-(Offiziell heißt die Veranstaltung Regierungspressekonferenz; gesucht wird meist „Bundespressekonferenz“ – deshalb beide Begriffe.)
+**Titel (Empfehlung):** `Regierungspressekonferenz: Klare Worte für Moskau – Schweigen bei Kuba, Leuna & BND? | Decoder-Akte`
+(„Bundespressekonferenz“ steht zusätzlich in den Tags, weil viele danach suchen.)
 Alternativen: `Was die Bundesregierung NICHT beantwortet hat` · `Kuba, Leuna, Geheimdienste, BND: Die Antworten der Bundesregierung`
 
 **Beschreibung:**
 ```
-Dreimal pro Woche stellen Journalisten in der Bundespressekonferenz der Bundesregierung Fragen (Regierungspressekonferenz). Diese Woche: klare Worte für Moskau. Und bei allem anderen?
+Dreimal pro Woche stellen Journalisten der Bundesregierung in der Regierungspressekonferenz Fragen. Diese Woche: klare Worte für Moskau. Und bei Kuba, Leuna, Geheimdiensten und BND?
 
 1️⃣ Russland: „Aggressor, keine Normalisierung, mehr Druck.“
 2️⃣ Kuba: Die USA stellen Kuba laut Berichten ein Ultimatum – Exil oder Invasion. Antwort: Man wolle „nicht vorgreifen“. Ob eine Invasion völkerrechtswidrig wäre: offen.
@@ -56,11 +56,11 @@ Vertrau mir nicht. Prüf mich.
 Der Decoder ist ein KI-generierter Nachrichtensprecher. Wertungen sind als Fragen gekennzeichnet.
 Icons: OpenMoji – openmoji.org (CC BY-SA 4.0)
 
-#Shorts #Bundespressekonferenz #Bundesregierung #Leuna #BND #Kuba #Faktencheck
+#Shorts #Regierungspressekonferenz #Bundesregierung #Leuna #BND #Kuba #Faktencheck
 ```
 **Tags:**
 ```
-bundespressekonferenz, regierungspressekonferenz, bundesregierung, regierungssprecher, kornelius, hille, leuna, chemiepark leuna, kuba usa, von der leyen geheimdienst, bnd, wehrdienst musterung, faktencheck, politik deutschland, der decoder, prüf mich
+regierungspressekonferenz, bundespressekonferenz, bundesregierung, regierungssprecher, kornelius, hille, leuna, chemiepark leuna, kuba usa, von der leyen geheimdienst, bnd, wehrdienst musterung, faktencheck, politik deutschland, der decoder, prüf mich
 ```
 **Angepinnter Kommentar:**
 ```
