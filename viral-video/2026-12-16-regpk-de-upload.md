@@ -74,24 +74,35 @@ Diplomatie oder Muster? 👇
 Upload-Einstellungen: veränderte/synthetische Inhalte **Ja** · Kategorie Nachrichten & Politik · Sprache Deutsch · nicht für Kinder.
 
 ## TikTok
-**Video:** `2026-12-16-regpk-de-tiktok.mp4` · **Titel:** `Klare Worte für Moskau – Schweigen bei allem anderen?`
+**Video:** `2026-12-16-regpk-de-tiktok.mp4` · **Cover:** `branding/shorts-cover-regpk-de-1080x1920.jpg` (oder Frame ca. 0:03 + Text `SCHWEIGEN?`)
+**Titel:** `Regierungspressekonferenz: Klare Worte für Moskau – und der Rest?`
 **Caption:**
 ```
-Was die Bundesregierung diese Woche beantwortet hat – und was nicht 📂
+Was die Bundesregierung in der Regierungspressekonferenz beantwortet hat – und was nicht 📂
 
 ✅ Russland: „Aggressor, keine Normalisierung“
 ❓ US-Ultimatum an Kuba: „nicht vorgreifen“
-❓ Leuna vor Abschaltungen: „in Sorge“, Nachfrage unbeantwortet
-❓ Geheimdienstzelle bei von der Leyen: „nur in den Gremien“
+❓ Leuna vor Abschaltungen: „durchaus in Sorge“ – Nachfrage unbeantwortet
+❓ Geheimdienstzelle bei von der Leyen: „nur in den Gremien des Bundestages“
+❓ BND-Zielaufklärung in Russland: „Mitwirkung an Angriffen nicht vorgesehen“
 
 Diplomatie oder Muster? Du entscheidest. Quellen im angepinnten Kommentar 👇
-#bundesregierung #politik #leuna #bnd #nachrichten #faktencheck
+#regierungspressekonferenz #bundesregierung #politik #leuna #bnd #nachrichten #faktencheck
 ```
 **Angepinnter Kommentar:**
 ```
-Quellen 🔎 Mitschriften der Regierungspressekonferenz (bundesregierung.de, 7.12. & 14.12.), Berliner Zeitung, Telepolis, Rapporteur, WDR. Alle Links auf unserem YouTube-Short und im X-Thread.
+Quellen 🔎 Mitschriften der Regierungspressekonferenz vom 7.12. & 14.12. (bundesregierung.de), Berliner Zeitung, Telepolis, Rapporteur, WDR. Alle Links auf unserem YouTube-Short und im X-Thread. Was meinst du: Diplomatie oder Muster? 👇
 ```
-Einstellungen: **„KI-generierte Inhalte“ an** · Kommentare, Duett, Stitch an · keine Bibliotheksmusik.
+**Zweiter Kommentar (optional):**
+```
+Welche Frage hättest du der Bundesregierung gestellt? Die beste schauen wir uns in der nächsten Akte an 🧩
+```
+Einstellungen: **„KI-generierte Inhalte“ an** · Kommentare, Duett, Stitch an · Sprache Deutsch · keine Bibliotheksmusik. Beste Zeit: werktags 17–20 Uhr, Wochenende 11–14 Uhr.
+
+**Antwort-Vorlagen:**
+- „Die lügen doch alle!“ → `Ich zeige, was gefragt und was geantwortet wurde. Was davon Ausweichen ist, entscheidest du. Die Mitschriften sind öffentlich, schau selbst rein.`
+- „Staatsfunk / Propaganda“ → `Fair, skeptisch zu sein: Vertrau mir nicht, prüf mich. Alle Quellen stehen im angepinnten Kommentar.`
+- „Woher hast du die Zitate?“ → `Aus den offiziellen Mitschriften auf bundesregierung.de und der Berichterstattung, Links im angepinnten Kommentar.`
 
 ## X-Thread (alle < 280 Zeichen)
 **1 (mit Video):**
