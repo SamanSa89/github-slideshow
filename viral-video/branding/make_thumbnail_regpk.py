@@ -50,7 +50,7 @@ outlined(d, (40, 120), "SCHWEIGEN?", F(110), YEL, 10)
 outlined(d, (40, 300), "KLARE WORTE FÜR MOSKAU", F(50), WHITE, 7)
 outlined(d, (40, 380), "BEI ALLEM ANDEREN: ?", F(50), WHITE, 7)
 d.rounded_rectangle([40, 520, 600, 650], 18, fill=(250, 246, 236, 255), outline=(43, 47, 58), width=6)
-d.text((320, 585), "die Regierungspressekonferenz…", font=CV(46), fill=RED, anchor="mm")
+d.text((320, 585), "die Bundespressekonferenz…", font=CV(46), fill=RED, anchor="mm")
 im.convert("RGB").save(f"{OUT}/thumbnail-regpk-de-1280x720.jpg", quality=92)
 
 # ---------------------------------------------------------------- 1080x1920 Shorts cover
@@ -68,7 +68,7 @@ outlined(d, (70, 565), "BEI ALLEM ANDEREN: ?", F(56), WHITE, 9)
 
 card = Image.new("RGBA", (760, 150)); cd = ImageDraw.Draw(card)
 cd.rounded_rectangle([6, 6, 754, 144], 18, fill=(250, 246, 236, 255), outline=(43, 47, 58, 255), width=7)
-cd.text((380, 75), "die Regierungspressekonferenz…", font=CV(54), fill=RED, anchor="mm")
+cd.text((380, 75), "die Bundespressekonferenz…", font=CV(54), fill=RED, anchor="mm")
 card = card.rotate(-3, expand=True, resample=Image.BICUBIC); im.alpha_composite(card, (150, 790))
 im.convert("RGB").save(f"{OUT}/shorts-cover-regpk-de-1080x1920.jpg", quality=92)
 print("ok")
